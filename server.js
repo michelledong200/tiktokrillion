@@ -283,4 +283,6 @@ wss.on('connection', (w) => {
 });
 setInterval(() => { for (const w of wss.clients) w.n = 0; }, 10e3).unref();
 setInterval(() => { for (const w of wss.clients) { if (!w.alive) { w.terminate(); continue; } w.alive = false; w.ping(); } }, 25e3).unref();
-server.listen(PORT, () => console.log(`Tiktokrillion on http://localhost:${PORT}  (${engine.entries.length} answers, ${engine.questions.length} questions, web checks ${verify ? 'on' : 'off: set ANTHROPIC_API_KEY'})`));
+// what players typed that did not count, for the owner's deploy log: no names, no ids
+function logMisses() { const by = new Map(); for (const r of all('SELECT q, text, status, n FROM review ORDER BY n DESC, at DESC LIMIT 600')) { const k = (engine.qById.get(r.q) || { q: r.q }).q; by.set(k, [...(by.get(k) || []), `${r.text.slice(0, 60)}${r.n > 1 ? ' x' + r.n : ''}${r.status === 'accepted' ? ' (+)' : r.status === 'rejected' ? ' (-)' : ''}`]); } for (const [q, l] of by) console.log('MISSED | ' + q + ' | ' + l.join(' ; ')); const c = all('SELECT ok, COUNT(*) n FROM checked GROUP BY ok'); console.log('LOOKUPS | ' + c.map((x) => (x.ok ? 'accepted ' : 'refused ') + x.n).join(', ')); }
+server.listen(PORT, () => console.log(`Tiktokrillion on http://localhost:${PORT}  (${engine.entries.length} answers, ${engine.questions.length} questions, web checks ${verify ? 'on' : 'off: set ANTHROPIC_API_KEY'})`) || logMisses());
