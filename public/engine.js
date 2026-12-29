@@ -7,7 +7,7 @@
   'use strict';
 
   const { TIERS } = R;
-  const PACK_OF = { memes: ['meme', 'brainrot', 'slang'], people: ['creator', 'artist'], trends: ['trend', 'aesthetic', 'dance', 'challenge', 'food', 'era'], music: ['song', 'sound', 'artist', 'by'] };
+  const PACK_OF = { memes: ['meme', 'brainrot', 'slang'], people: ['creator', 'artist'], trends: ['trend', 'aesthetic', 'dance', 'challenge', 'food', 'era', 'recent'], music: ['song', 'sound', 'artist', 'by', 'genre', 'title'] }, MUSIC = ['song', 'artist', 'by', 'genre', 'title'];
   const MIN_TIER = 50;      // verified answers every ordinary tier must hold, or the prompt is not used
   const UNSOURCED_CAP = 3;  // a real answer nobody has sourced yet still counts, up to Creator
 
@@ -17,7 +17,7 @@
   const NUM = { zero:'0', one:'1', two:'2', three:'3', four:'4', five:'5', six:'6', seven:'7', eight:'8', nine:'9', ten:'10' };
 
   function norm(s) {
-    return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ı/g, 'i')
       .replace(/[\u2018\u2019'`´]/g, '').replace(/&/g, ' and ').replace(/\bversus\b/g, 'vs')
       .replace(/\$/g, 's').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
   }
@@ -85,7 +85,7 @@
       for (const k of ks) { let l = index.get(k); if (!l) index.set(k, (l = [])); l.push(e); if (k[0] !== '~') flat.push({ key: k, e }); }
     }
     for (const l of index.values()) l.sort((a, b) => b.p - a.p);
-    for (const q of questions) qById.set(q.id, q); const pin = db.pin || null; if (pin) for (const q of pin.extra) if (!qById.has(q.id)) qById.set(q.id, q); // pin: one day's set, kept as it was when the archive changed
+    for (const q of questions) qById.set(q.id, q); const pin = db.pin || null; if (pin) for (const q of pin.extra) if (!qById.has(q.id)) qById.set(q.id, q); for (const q of db.past || []) if (!qById.has(q.id)) qById.set(q.id, q); // pin: one day's set, kept as it was when the archive changed
     const grants = new Map(); // prompt -> answers checked and accepted for it later
     const words = (s) => s.split(' ').length;
 
@@ -94,7 +94,7 @@
       if (loose && grants.has(q.id) && grants.get(q.id).has(e.id)) return true; if (e.f !== undefined && (!loose || !e.wide)) return false; // e.f: tier of an answer learned during play
       const w = q.w, tags = e.t || [];
       if (w.k && !w.k.includes(e.k) && !(loose && w.k2 && w.k2.includes(e.k))) return false;
-      if (e.x && !w.by) return false; // x: an album track with nothing linking it to TikTok
+      if (e.x && !w.by && !w.words) return false; // x: an album track with nothing linking it to TikTok
       if (w.low && w.low.includes(e.k) && !w.k.includes(e.k) && !e.s.length) return false; // low: a TikTok song named where a dance was asked for
       if (w.t && !(loose && w.lt) && !w.t.some((t) => tags.includes(t))) return false; // lt: any entry of the kind may be said, tagged or not
       if (w.nt && w.nt.some((t) => tags.includes(t))) return false;
@@ -105,11 +105,11 @@
         else if (!e.w.some((x) => x[0] >= a && x[1] <= b)) return false;
       }
       if (w.r0 || w.r1) { const a = w.r0 || 0, b = w.r1 || 9999; if (!(e.v || []).some((v) => (v[1] ? (v[2] ? loose && v[1] >= a - 1 && v[1] <= b + 1 : v[1] >= a && v[1] <= b) : loose))) return false; }
-      if (w.by) { const l = (e.v || []).filter((v) => w.by.includes(norm(v[0]))); if (!l.length) return false; }
+      if (w.by) { const l = (w.gen && !loose ? (e.v || []).slice(0, 1) : e.v || []).filter((v) => w.by.includes(norm(v[0]))); if (!l.length) return false; }
       if (w.ls) { const F = (n) => w.ls.includes(n[0]) || (n.startsWith('the ') && w.ls.includes(n[4])); if (!F(e._name) && !(loose && (e.a || []).some((x) => F(norm(x) || '#')))) return false; }
       if (w.n0 || w.n1) { const N = (n) => words(n) >= (w.n0 || 0) && words(n) <= (w.n1 || 99); if (!N(e._bare) && !(loose && N(e._name))) return false; }
       if (w.len && squash(e._bare).length > w.len) return false;
-      if (w.words) { const tk = ' ' + e._name + ' '; if (!w.words.some((x) => tk.includes(' ' + x + ' '))) return false; }
+      if (w.words) { const tk = ' ' + e._name + ' '; if (!w.words.some((x) => tk.includes(' ' + x + ' ')) && !(w.num && /\d/.test(tk))) return false; }
       return true;
     }
 
@@ -118,7 +118,7 @@
     const SHARE = [0.13, 0.2, 0.25, 0.23, 0.19], EDGE = [0, 34, 56, 74, 87, 100], pools = new Map();
     function pool(q) {
       let P = pools.get(q.id); if (P) return P;
-      let list = entries.filter((e) => (e.s.length || (q.w.by && e.c)) && fits(q, e, false)); const ids = new Set(list.map((e) => e.id)); for (const e of entries) if (!ids.has(e.id) && fits(q, e, true)) ids.add(e.id);
+      let list = entries.filter((e) => (e.s.length || (q.w.by && e.c) || ((q.w.gen || q.w.words || q.w.by) && e.u)) && fits(q, e, false)); const ids = new Set(list.map((e) => e.id)); for (const e of entries) if (!ids.has(e.id) && fits(q, e, true)) ids.add(e.id);
       const eff = (e) => { let p = e.p; for (const k of e._k) for (const o of index.get(k) || []) if (o.p > p && o.f === undefined && ids.has(o.id)) p = o.p; return p; }, pop = new Map(); for (const id of ids) pop.set(id, eff(byId.get(id))); // same spelling, same fame
       list.sort((a, b) => pop.get(b.id) - pop.get(a.id) || b.s.length - a.s.length || (a.id < b.id ? -1 : 1));
       // the same words filed twice (a meme that is also slang, two songs with one title) are one answer to a player, so they count once
@@ -224,25 +224,38 @@
     // ---------- question choice ----------
     const packs = { mix: questions };
     for (const [p, fam] of Object.entries(PACK_OF)) packs[p] = questions.filter((q) => fam.includes(q.f));
+    // a mixed game takes turns between TikTok culture and music, so neither crowds out the other
+    const lanes = [questions.filter((q) => !MUSIC.includes(q.f)), questions.filter((q) => MUSIC.includes(q.f))].filter((l) => l.length), days = new Map();
+    const shuffle = (l, r) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
     function pick(seed, n, pack) {
-      if (pin && seed === pin.seed) return pin.ids.map((i) => qById.get(i)).slice(0, n);
-      const r = rng(seed), src = packs[pack] || questions, fam = {};
-      for (const q of src) (fam[q.f] = fam[q.f] || []).push(q);
-      const names = Object.keys(fam).sort(), out = [], used = new Set(); let bag = [];
+      const day = /^daily-(\d{4}-\d\d-\d\d)$/.exec(seed); if (day) return daily(day[1]).slice(0, n);
+      const r = rng(seed), decks = (packs[pack] && pack !== 'mix' ? [packs[pack]] : lanes).map((src) => ({ src, used: new Set(), bag: [], last: null })), out = [], first = r() < 0.5 ? 0 : 1;
       while (out.length < n) {
-        if (used.size === src.length) { used.clear(); used.add(out[out.length - 1].id); bag = []; } // a small pack comes round again, never twice in a row
-        if (!bag.length) { bag = names.filter((f) => fam[f].some((q) => !used.has(q.id))); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } }
-        const f = bag.pop(), l = fam[f].filter((q) => !used.has(q.id)); if (!l.length) continue;
-        // the broadest questions of a family come up more often than its narrow variants
-        const weights = l.map((q) => (q.b ? 6 : 1)); let x = r() * weights.reduce((a, b) => a + b, 0), i = 0; while ((x -= weights[i]) > 0 && i < l.length - 1) i++;
-        used.add(l[i].id); out.push(l[i]);
+        const D = decks[(out.length + first) % decks.length]; if (D.used.size === D.src.length) { D.used.clear(); if (D.src.length > 1) D.used.add(D.last); D.bag = []; } // a small pack comes round again, never twice in a row
+        if (!D.bag.length) D.bag = shuffle([...new Set(D.src.filter((q) => !D.used.has(q.id)).map((q) => q.f))].sort(), r);
+        const f = D.bag.pop(), l = D.src.filter((q) => q.f === f && !D.used.has(q.id)); if (!l.length) continue;
+        const q = l[Math.floor(r() * l.length)]; D.used.add(q.id); D.last = q.id; out.push(q);
       }
       return out;
+    }
+    // a seed for the next game whose prompts were not in this player's last few games, as far as the bank allows
+    function fresh(make, n, pack, recent) { let best = null, low = Infinity; for (let i = 0; i < (recent.length ? 40 : 1) && low > 0; i++) { const s = make(), c = pick(s, n, pack).reduce((a, q) => a + (recent.lastIndexOf(q.id) + 1 ? 1 + (recent.lastIndexOf(q.id) + 1) / recent.length : 0), 0); if (c < low) { low = c; best = s; } } return best; }
+    // The daily set: each lane gives the prompts that have rested longest, so one only returns after the rest have had their turn.
+    // Every day follows from the days before it, back to the first; days already played are stored in db.sets and never change.
+    function daily(day) {
+      if (days.has(day)) return days.get(day); const sets = db.sets || {}, start = Object.keys(sets).sort()[0] || day, last = new Map(); if (day < start) return build(day, last, 0);
+      let out; for (let t = Date.parse(start), i = 1; ; t += 864e5, i++) { const d = new Date(t).toISOString().slice(0, 10); out = days.get(d); if (!out) { out = sets[d] ? sets[d].map((x) => qById.get(x)).filter(Boolean) : build(d, last, i); days.set(d, out); } for (const q of out) last.set(q.id, i); if (d >= day) return out; }
+    }
+    function build(d, last, i) {
+      const r = rng('set-' + d), got = lanes.map((src, k) => { const l = shuffle([...src], r).sort((a, b) => (last.get(a.id) || 0) - (last.get(b.id) || 0)), c = {}, out = [];
+        for (let rest = Math.ceil(src.length / 5) - 1; out.length < 5 && rest >= 0; rest--) for (let cap = 1; cap <= (rest ? 2 : 5); cap++) for (const q of l) if (out.length < 5 && !out.includes(q) && (c[q.f] || 0) < cap && (!last.has(q.id) || i - last.get(q.id) > rest)) { c[q.f] = (c[q.f] || 0) + 1; out.push(q); }
+        return shuffle(out, r); });
+      const a = got[i % got.length], b = got[(i + 1) % got.length], out = []; for (let j = 0; j < 5; j++) { if (a[j]) out.push(a[j]); if (b[j] && b !== a) out.push(b[j]); } return out;
     }
 
     // the page that backs an entry, for showing next to a result
     const source = (e) => { if (e.src) { let h = ''; try { h = new URL(e.src).hostname.replace(/^www\./, ''); } catch {} return h ? { t: h, u: e.src } : null; } const k = (e.s || [])[0] || (e.u || e.c ? 'h100' : 0), S = k && db.sources && db.sources[k]; return S ? { t: S.t, u: S.u } : null; };
-    return { TIERS, entries, questions, byId, qById, packs, resolve, rarity, tierList, tikOf, browse, learn, pick, pool, fits, shareToScore, source, stamp: db.stamp };
+    return { TIERS, entries, questions, byId, qById, packs, resolve, rarity, tierList, tikOf, browse, learn, pick, fresh, pool, fits, shareToScore, source, stamp: db.stamp };
   }
 
   const generic = (n) => n.split(' ').every((w) => GENERIC.has(w));

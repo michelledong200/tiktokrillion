@@ -4,10 +4,10 @@ const q = (t) => { const x = g.questions.find((y) => y.q === t); assert.ok(x, t)
 const store = () => ({ stats: () => ({ total: 0, count: 0 }), record() {}, miss() {}, finish: () => ({}), draft: () => null, saveDraft() {} });
 
 test('every prompt: 50+ sourced answers in each ordinary tier, exactly one top answer, no answer counted twice', () => {
-  assert.equal(g.questions.length, 26); for (const x of g.questions) assert.ok(!/\d{4}|starting with|letter|-word/.test(x.q), x.q); assert.equal(new Set(g.questions.map((x) => x.id)).size, g.questions.length);
+  assert.ok(g.questions.length >= 45); for (const x of g.questions) assert.ok(!/\d{4}|starting with|letter|-word/.test(x.q), x.q); assert.equal(new Set(g.questions.map((x) => x.id)).size, g.questions.length);
   for (const x of g.questions) {
     const P = g.pool(x), T = g.tierList(x.id); for (let t = 0; t < 5; t++) assert.ok(T[t].length >= 50, `${x.q} tier ${t}: ${T[t].length}`); assert.equal(T[5].length, 1, x.q); assert.ok(P.list.length >= 400, `${x.q}: ${P.list.length}`);
-    for (const e of P.list) { assert.ok(e.s.length || (x.w.by && g.source(e)), e.n); for (const s of e.s) assert.ok(db.sources[s] && /^https:/.test(db.sources[s].u), s); }
+    for (const e of P.list) { assert.ok(e.s.length || g.source(e), e.n); for (const s of e.s) assert.ok(db.sources[s] && /^https:/.test(db.sources[s].u), s); }
     const names = P.list.map((e) => E.norm(e.n).replace(/ /g, '')); assert.equal(new Set(names).size, names.length, x.q);
     assert.ok(P.gems.length >= 8); for (const id of P.gems) { const top = g.byId.get(id); assert.ok(!top.h && g.source(top), top.n); } const picks = new Set(Array.from({ length: 40 }, (_, i) => g.tikOf(x.id, 'game' + i))); assert.ok(picks.size > 3, 'the hidden answer changes between games');
   }
@@ -70,7 +70,7 @@ test('the daily set turns over at 9 PM Pacific, the same for everyone', () => {
   assert.equal(R.nextReset(Date.parse('2026-12-28T20:50:00-08:00')), Date.parse('2026-12-29T21:00:00-08:00')); assert.equal(R.nextReset(Date.parse('2026-12-29T21:00:05-08:00')), Date.parse('2026-12-30T21:00:00-08:00')); assert.equal(R.nextReset(Date.parse('2027-03-13T22:00:00-08:00')), Date.parse('2027-03-14T21:00:00-07:00'));
   const a = g.pick('daily-2026-12-28', 10, 'mix'), b = g.pick('daily-2026-12-29', 10, 'mix'); assert.deepEqual(a, g.pick('daily-2026-12-28', 10, 'mix')); assert.notDeepEqual(a.map((x) => x.id), b.map((x) => x.id));
 });
-test('four artists per prompt', () => { const l = g.questions.filter((x) => x.w.by); assert.equal(l.length, 5); for (const x of l) assert.equal(x.w.by.length, 4); const A = l.find((x) => /Rihanna/.test(x.q)), B = l.find((x) => /Taylor/.test(x.q)); ok(A.q, 'umbrella'); ok(A.q, 'crazy in love'); ok(A.q, 'super bass'); ok(B.q, 'espresso'); ok(B.q, 'seven rings', '7 rings'); assert.equal(g.resolve(A.id, 'espresso').status, 'offtopic'); });
+test('four artists per prompt', () => { const l = g.questions.filter((x) => x.f === 'by'); assert.ok(l.length >= 5); for (const x of l) assert.equal(x.w.by.length, 4); const A = l.find((x) => /Rihanna/.test(x.q)), B = l.find((x) => /Taylor/.test(x.q)); ok(A.q, 'umbrella'); ok(A.q, 'crazy in love'); ok(A.q, 'super bass'); ok(B.q, 'espresso'); ok(B.q, 'seven rings', '7 rings'); assert.equal(g.resolve(A.id, 'espresso').status, 'offtopic'); });
 test('one answer counts once per game', () => { const h = { used: [] }, id = q('Name a meme.'), v = Game.tryAnswer(g, store(), id, h, 'doge'); h.used.push(v.id); assert.equal(Game.tryAnswer(g, store(), id, h, 'Doge').status, 'used'); });
 test('the referee is gone', () => { assert.ok(!fs.existsSync(path.join(__dirname, '../referee.js'))); for (const f of ['server.js', 'public/app.js', 'public/game.js', 'public/engine.js', 'public/hot.js']) assert.ok(!/referee/i.test(fs.readFileSync(path.join(__dirname, '..', f), 'utf8')), f); });
 test('answers players reported as wrongly refused', () => {
@@ -79,3 +79,11 @@ test('answers players reported as wrongly refused', () => {
   for (const s of ['bought a stanley cup', 'made feta pasta', 'got a wolf cut']) assert.notEqual(g.resolve(q('Name something people did because of TikTok.'), s).status, 'unknown', s); ok('Name a TikTok dance or challenge.', 'positions'); assert.equal(g.rarity(q('Name a TikTok dance or challenge.'), g.resolve(q('Name a TikTok dance or challenge.'), 'positions').entry).tier, 1);
 });
 test('the day the archive changed keeps its ten questions and hidden answers', () => { const a = g.pick('daily-2026-12-28', 10, 'mix'); assert.equal(a.length, 10); assert.deepEqual(a.map((x) => x.id), db.pin.ids); for (const x of a) { const e = g.byId.get(g.tikOf(x.id, 'daily-2026-12-28')); assert.equal(e.id, db.pin.tik[x.id]); assert.equal(g.rarity(x.id, g.resolve(x.id, e.n).entry, null, 'daily-2026-12-28').tier, 5, e.n); } });
+
+test('daily prompts rest at least three days, and no day has a repeat', () => { let d = R.EPOCH; const last = {}; for (let i = 0; i < 120; i++, d = R.shift(d, 1)) { const l = g.pick('daily-' + d, 10, 'mix').map((x) => x.id); assert.equal(new Set(l).size, 10); for (const x of l) { if (i > 3 && last[x] !== undefined) assert.ok(i - last[x] >= 3, `${x} came back after ${i - last[x]} days`); last[x] = i; } } });
+test('back-to-back unlimited games do not share prompts', () => { let n = 0; const G = Game.create({ engine: g, store: store(), id: () => 'g' + n++ }); let same = 0; const seen = []; for (let i = 0; i < 6; i++) { const o = G.start({ player: 'p', mode: 'solo' }), l = g.pick(o.seed, 10, 'mix').map((x) => x.id); if (i) same += l.filter((x) => seen.at(-1).includes(x)).length; seen.push(l); } assert.ok(same <= 5, 'shared ' + same); });
+test('genre and title prompts', () => {
+  ok('Name a rap song.', 'gods plan', "God's Plan"); ok('Name a country song.', 'last night'); ok('Name an R&B or soul song.', 'kill bill'); ok('Name a song by a rock or indie band.', 'believer'); ok('Name a song by a female singer or rapper.', 'espresso');
+  assert.notEqual(g.resolve(q('Name a country song.'), 'gods plan').status, 'ok'); assert.notEqual(g.resolve(q('Name a rap song.'), 'espresso').status, 'ok');
+  ok('Name a song with the word "love" in the title.', 'love story'); ok('Name a song with a number in the title.', '7 rings'); ok('Name a song with a body part in the title.', 'my heart will go on'); assert.notEqual(g.resolve(q('Name a song with the word "love" in the title.'), 'espresso').status, 'ok');
+});

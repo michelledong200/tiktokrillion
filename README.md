@@ -49,6 +49,7 @@ Set a spending limit on the API key. Each new answer costs one model call with u
 | `data/src/_pop.txt`, `_notop.txt`, `_artists.txt` | Hand corrections: popularity, answers never used as the hidden one, extra artists |
 | `data/sources.json` | Pages and datasets that back the entries |
 | `data/src/_pin.json` | One day's questions and hidden answers, kept as they were when the archive changed. Safe to empty after December 29, 2026 |
+| `data/src/_genres.txt` | Artists by genre, for prompts such as "Name a country song." |
 | `scripts/build-db.js` | Builds `public/db.json` and all questions. Run `npm run build:db` after editing data |
 | `scripts/review.js` | Lists what players typed that the archive did not know, and the verdict |
 
@@ -91,3 +92,7 @@ Each entry keeps the years it was viral (`w`) apart from the year a song came ou
 - Entries marked with an empty `s` in `db.json` are editorial: written from general knowledge, not checked against a page. Spot-check them.
 - The song and chart datasets are community re-uploads of a Kaggle set. Check their licenses before commercial use.
 - The name plays on both Krillion and TikTok. Get advice on trademarks before you spend money on it.
+
+## How prompts are chosen
+
+The daily set is five prompts about TikTok culture and five about music. Each day takes the prompts that have rested longest, so none returns within three days. Days already played are frozen in `db.sets` when the archive is rebuilt. Unlimited games and rooms avoid the prompts of the last two games. `/healthz/rooms` checks that online rooms can be reached.

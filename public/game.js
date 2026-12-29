@@ -36,7 +36,7 @@
   const publicResult = (r) => { const { entry, ...o } = r; return o; };
 
   function create({ engine, store, verify = null, now = Date.now, id }) { // verify: looks up answers the archive does not know (verify.js)
-    const live = new Map(), over = new Map(); // over: the prompts of each player's last finished game, which they may now look up
+    const live = new Map(), over = new Map(), recent = new Map() /* prompts each player had lately */; // over: the prompts of each player's last finished game, which they may now look up
     const S = (gid, player) => { const s = live.get(gid); if (!s || s.player !== player) throw new Error('That climb has ended. Start a new one.'); return s; };
     const save = (s) => { if (s.key) store.saveDraft(s.player, s.key, { i: s.i, seed: s.seed, total: s.total, rows: s.rows, end: s.cur ? s.cur.end : 0 }); };
 
@@ -61,7 +61,7 @@
         if (!engine.packs[pack]) pack = 'mix';
         if (mode === 'daily' || mode === 'archive') { seed = 'daily-' + day; pack = 'mix'; key = seed; }
         else if (mode === 'pack') { key = 'pack-' + pack; n = PACK_ROUNDS; seed = (store.draft(player, key) || {}).seed || id(6); }
-        if (!seed) seed = id(6);
+        if (!seed) { const was = recent.get(player) || []; seed = engine.fresh(() => id(6), n, pack, was); recent.set(player, [...was, ...engine.pick(seed, n, pack).map((q) => q.id)].slice(-20)); if (recent.size > 5000) recent.delete(recent.keys().next().value); }
         for (const [k, s] of live) if (now() - s.at > 3600e3 || (key && s.key === key && s.player === player)) live.delete(k);
         const s = { id: id(12), player, mode, pack, seed, day, key, qs: engine.pick(seed, n, pack), i: 0, total: 0, rows: [], cur: null, at: now() };
         // leaving halfway and coming back resumes the same climb, with the clock still running

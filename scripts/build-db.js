@@ -1,7 +1,7 @@
 // Builds public/db.json from data/src (hand-written entries), data/lists (names read from published pages) and data/raw (open datasets).
 // Every entry records its sources, how its popularity was worked out, and when it was on TikTok, kept apart from when it was released.
 const fs = require('fs'), path = require('path');
-const E = require('../public/engine.js');
+const E = require('../public/engine.js'); const Rules = require('../public/rules.js');
 const root = path.join(__dirname, '..'), at = (...p) => path.join(root, 'data', ...p), read = (...p) => fs.readFileSync(at(...p), 'utf8'), json = (...p) => JSON.parse(read(...p));
 const SOURCES = json('sources.json'), drop = new Set(read('src', '_drop.txt').split('\n').map((s) => s.trim()).filter(Boolean));
 const slug = (s) => E.norm(s).replace(/ /g, '-').slice(0, 48), map = new Map(), keyIx = new Map();
@@ -126,7 +126,12 @@ Q('song', 'Name a viral TikTok song.', { k: ['song'] }, { b: 1 }); Q('song', 'Na
 Q('sound', 'Name a viral TikTok sound.', { k: ['song', 'sound'] }, { b: 1 });
 Q('artist', 'Name an artist who went viral on TikTok.', { k: ['artist'] }, { b: 1 }); Q('artist', "Name an artist from Billboard's TikTok Top 50.", { k: ['artist'], src: 'bb' }); 
 for (const l of [['Taylor Swift', 'Ariana Grande', 'Olivia Rodrigo', 'Sabrina Carpenter'], ['Drake', 'Kanye West', 'Future', 'Travis Scott'], ['Nicki Minaj', 'Beyoncé', 'Rihanna', 'Lil Wayne'], ['Justin Bieber', 'The Weeknd', 'Chris Brown', 'Kendrick Lamar'], ['Eminem', 'Post Malone', 'Morgan Wallen', 'Bad Bunny']]) Q('by', `Name a song by ${l.slice(0, 3).join(', ')} or ${l[3]}.`, { k: ['song'], by: l.map(E.norm) });
-Q('artist', 'Name someone TikTok made famous.', { k: ['creator', 'artist'] });
+for (const l of [['Taylor Swift', 'Justin Bieber', 'Ed Sheeran', 'Harry Styles'], ['Kanye West', 'Kendrick Lamar', 'J. Cole', 'Tyler, the Creator'], ['Future', 'Lil Baby', 'Gunna', 'Lil Uzi Vert'], ['Morgan Wallen', 'Zach Bryan', 'Luke Combs', 'Taylor Swift'], ['Drake', '21 Savage', 'Travis Scott', 'SZA'], ['Eminem', 'Lil Wayne', 'Nicki Minaj', 'Cardi B'], ['The Weeknd', 'Chris Brown', 'Beyoncé', 'Rihanna'], ['Ariana Grande', 'Billie Eilish', 'Taylor Swift', 'Lady Gaga'], ['Bad Bunny', 'Drake', 'Cardi B', 'Karol G']]) Q('by', `Name a song by ${l.slice(0, 3).join(', ')} or ${l[3]}.`, { k: ['song'], by: l.map((x) => (/^Tyler/.test(x) ? 'tyler' : E.norm(x))) });
+const GEN = Object.fromEntries(read('src', '_genres.txt').split('\n').filter((l) => l && l[0] !== '#').map((l) => { const [k, v] = l.split('|'); return [k, uniq(v.split(';').map(E.norm))]; }));
+for (const [k, q, g] of [['rap', 'Name a rap song.', 'a rap or hip-hop song'], ['country', 'Name a country song.', 'a country song'], ['rnb', 'Name an R&B or soul song.', 'an R&B or soul song'], ['rock', 'Name a song by a rock or indie band.', 'a song by a rock, alternative or indie band or act'], ['women', 'Name a song by a female singer or rapper.', 'a song with a woman as lead or featured artist']]) Q('genre', q, { k: ['song'], by: GEN[k], gen: g });
+const NUM = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion once twice first second third'.split(' ');
+for (const [q, words, o] of [['the word "love"', ['love', 'loves', 'loved', 'lover', 'lovers', 'loving', 'lovin', 'luv']], ['the word "you"', ['you', 'u', 'ya', 'youre', 'youll', 'youve', 'your']], ['"baby", "girl", "boy" or "man"', ['man', 'men', 'baby', 'babe', 'girl', 'girls', 'boy', 'boys', 'babys', 'babies', 'girlfriend', 'boyfriend']], ['"no", "don\'t", "can\'t" or "never"', ['no', 'not', 'dont', 'cant', 'never', 'wont', 'aint']], ['a number', NUM, { num: 1 }], ['a body part', 'heart hearts eye eyes hand hands lips lip body bodies face head mouth feet foot hair skin bone bones blood arm arms back leg legs hips hip booty ass butt shoulder shoulders knees knee neck nose ear ears tongue teeth brain chest finger fingers toes thighs waist'.split(' ')], ['a time of day, a weekday, a month or a season', ['night', 'nights', 'tonight', 'day', 'days', 'morning', 'midnight', 'evening', 'sunset', 'sunrise', 'dawn', 'noon', 'afternoon', 'nite', 'daylight', 'today', 'am', 'pm', ...'monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december summer winter spring fall autumn christmas'.split(' ')]], ['"up", "down", "in" or "out"', ['up', 'down', 'in', 'out']]]) Q('title', `Name a song with ${q} in the title.`, { k: ['song'], words, ...o });
+Q('creator', 'Name someone TikTok made famous.', { k: ['creator', 'artist'] });
 Q('creator', 'Name a TikToker.', { k: ['creator'] }, { b: 1 });
 Q('meme', 'Name a meme.', { k: ['meme', 'sound', 'brainrot'] }, { b: 1 }); Q('meme', 'Name a reaction image or meme template.', { k: ['meme'], t: ['template'], lt: 1 }); Q('meme', 'Name a classic meme.', { k: ['meme', 'sound', 'challenge', 'dance', 'brainrot'], y1: 2019 });
 Q('brainrot', 'Name a brainrot character.', { k: ['brainrot'], t: ['char'] }, { b: 1 }); Q('brainrot', 'Name anything brainrot.', { k: ['brainrot', 'slang'] }, { b: 1 });
@@ -135,6 +140,7 @@ Q('aesthetic', 'Name an aesthetic.', { k: ['aesthetic'] }, { b: 1 });
 Q('dance', 'Name a TikTok dance.', { k: ['dance'] }, { b: 1 }); Q('dance', 'Name a TikTok dance or challenge.', { k: ['dance', 'challenge'] }, { b: 1 });
 Q('trend', 'Name a TikTok trend.', { k: ['dance', 'challenge', 'food', 'filter', 'trend'] }, { b: 1 }); Q('trend', 'Name something people did because of TikTok.', { k: ['trend', 'aesthetic', 'food', 'challenge', 'dance'] });
 Q('era', 'Name something viral from the Musical.ly era.', { k: [...VIRAL, 'slang'], y1: 2018 }, { b: 1 });
+Q('recent', 'Name something that went viral recently.', { k: [...VIRAL, 'slang'], y0: 2024 }); Q('trend', 'Name a viral challenge or trend.', { k: ['challenge', 'trend', 'dance', 'filter'] });
 Q('any', 'Name anything that went viral on TikTok.', { k: [...VIRAL, 'slang', 'creator', 'song'] }, { b: 1 });
 
 // what a player may also mean: accepted if said, but not counted towards the prompt's verified answers
@@ -144,8 +150,10 @@ const clone = entries.map((e) => ({ ...e })), g = E.create({ entries: clone, que
 const MIN_ANSWERS = 400; // a prompt with fewer sourced answers is not used
 const kept = cand.filter((q) => { const P = g.pool(q), n = P.list.length, ok = P.fair && n >= MIN_ANSWERS && P.sizes.every((x) => x >= 50) && !seen.has(q.id); seen.add(q.id); report.push([ok, n, P.sizes.join('/'), q.q]); return ok; });
 const pin = json('src', '_pin.json'); pin.extra = pin.extra.filter((q) => !kept.some((k) => k.id === q.id));
+// days already played keep their questions, also after the bank changes
+const old = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'public/db.json'), 'utf8')); } catch { return null; } })(), sets = { [pin.seed.slice(6)]: pin.ids }, past = []; if (old && old.sets) { const G = E.create(old), now = Rules.dailyDay(Date.now()); for (let d = pin.seed.slice(6); d <= now; d = Rules.shift(d, 1)) { const l = G.pick('daily-' + d, 10, 'mix'); sets[d] = l.map((q) => q.id); for (const q of l) if (!kept.some((k) => k.id === q.id) && !past.some((k) => k.id === q.id) && !pin.extra.some((k) => k.id === q.id)) past.push(q); } }
 const out = entries.map((e) => { const o = { id: e.id, n: e.n, k: e.k, p: e.p, w: e.w, s: e.s, b: e.b }; if (e.a.length) o.a = e.a; if (e.t.length) o.t = e.t; if (e.v) o.v = e.v; if (e.u) o.u = 1; if (e.c) o.c = 1; if (e.x) o.x = 1; if (e.g) o.g = 1; if (e.h) o.h = 1; return o; });
-const stamp = E.hash(JSON.stringify([out, kept, pin])).toString(36), db = { v: 2, stamp, sources: SOURCES, questions: kept, pin, entries: out };
+const stamp = E.hash(JSON.stringify([out, kept, pin])).toString(36), db = { v: 2, stamp, sources: SOURCES, questions: kept, pin, sets, past, entries: out };
 fs.writeFileSync(path.join(root, 'public/db.json'), JSON.stringify(db).replace(/\},\{"id"/g, '},\n{"id"'));
 if (process.argv.includes('-v')) for (const r of report) console.log(r[0] ? 'ok  ' : 'CUT ', String(r[1]).padStart(5), r[2].padEnd(26), r[3]);
 const by = {}; for (const e of entries) { by[e.k] = by[e.k] || { entries: 0, sourced: 0 }; by[e.k].entries++; if (e.s.length) by[e.k].sourced++; } console.table(by);

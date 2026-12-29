@@ -207,7 +207,7 @@ function startHot(r) {
     over: (list, qs) => { for (const x of list) solo.finished(x.id, qs); r.phase = 'final'; r.hot = null; r.last = null; for (const x of list) run('UPDATE players SET games=games+1 WHERE id=?', x.id); run('UPDATE players SET wins=wins+1 WHERE id=?', list[0].id); cast(r, { t: 'final', hot: true, list, qs: qs.map(([q]) => engine.qById.get(q).q) }); state(r); } });
   state(r); r.hot.begin();
 }
-function startGame(r) { if (r.mode === 'hot') return startHot(r); r.seed = id(8); r.qs = engine.pick(r.seed, r.rounds, r.pack); r.i = -1; for (const x of r.players.values()) { x.score = 0; x.used = []; } r.rows = []; nextQ(r); }
+function startGame(r) { if (r.mode === 'hot') return startHot(r); r.seed = engine.fresh(() => id(8), r.rounds, r.pack, r.had || []); r.qs = engine.pick(r.seed, r.rounds, r.pack); r.had = [...(r.had || []), ...r.qs.map((q) => q.id)].slice(-20); r.i = -1; for (const x of r.players.values()) { x.score = 0; x.used = []; } r.rows = []; nextQ(r); }
 function nextQ(r) {
   r.i++; if (r.i >= r.qs.length) return finale(r);
   for (const x of r.players.values()) { x.ans = null; x.wait = 0; x.h = { used: x.used || (x.used = []), salt: r.seed }; }
