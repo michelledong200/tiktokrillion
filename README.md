@@ -1,6 +1,27 @@
 # Tiktokrillion
 
-A rare-answer party game about TikTok, Musical.ly, memes and brainrot. A rider on a hoverboard climbs a pixel city. Any right answer scores, and the fewer people who would say it, the higher you fly. Every game ends on the Chronically Online Scale.
+**Play it: [www.tiktokrillion.com](https://www.tiktokrillion.com)**
+
+A multiplayer trivia game about TikTok, memes and brainrot. Any right answer scores, but the fewer people who would say it, the higher your rider climbs through a pixel city. Inspired by Krillion.
+
+| | |
+|---|---|
+| ![Home screen: a hoverboard rider in a pixel city at night](docs/home.png) | ![A round asking the player to name an aesthetic, with a countdown](docs/question.png) |
+| ![A rare answer lights up every window in the city gold](docs/reveal.png) | ![The rider higher up, in the Cloud District](docs/clouds.png) |
+
+## What's inside
+
+- **Real-time multiplayer.** Private rooms, random matchmaking and a hot-potato mode over WebSockets, with the server deciding every score.
+- **Free-text answer matching.** Handles typos, nicknames, text-speak and "by <artist>", and asks "Did you mean ...?" on a near miss.
+- **AI answer checking.** An answer the archive doesn't know is looked up with Claude and web search. It counts only if it fits the prompt and cites a page the search really returned, then it's saved for every player.
+- **A 23,000+ entry archive** built by script from open datasets and published lists. Every prompt has at least 400 sourced answers across six rarity tiers.
+- **A daily puzzle** that is the same for everyone, changes at 9 PM Pacific and doesn't repeat a prompt within three days.
+- **Pixel art drawn in code** on a canvas: no image files in the game itself.
+- **40 automated tests** covering matching, scoring, daily sets and live rooms.
+
+**Stack:** Node.js, WebSockets, SQLite, vanilla JavaScript, Canvas, Claude API, Docker, Railway. The server has one runtime dependency (`ws`) and there is no front-end framework or build step.
+
+Made by [Michelle Dong](https://github.com/michelledong200), built with Claude.
 
 ## Run it
 
@@ -16,7 +37,7 @@ To let friends on your Wi-Fi join, open `http://<your computer's IP>:3000` on th
 
 It is one Node process with a SQLite file, so use a host that keeps a server running and gives it a disk (Fly.io, Railway, Render, any VPS). Serverless hosts such as Vercel will not work, because rooms live in memory and use WebSockets. Run a single instance.
 
-    docker build -t tikrillion . && docker run -p 3000:3000 -v tikdata:/data tikrillion
+    docker build -t tiktokrillion . && docker run -p 3000:3000 -v tikdata:/data tiktokrillion
 
 | Variable | What it does |
 |---|---|
@@ -24,7 +45,6 @@ It is one Node process with a SQLite file, so use a host that keeps a server run
 | `DB_FILE` | Where the SQLite file lives. Put it on the persistent disk |
 | `TRUST_PROXY=1` | Set when a proxy sits in front, so rate limits use the real visitor address |
 | `DAILY_TZ`, `DAILY_HOUR` | When a new daily set opens: default 21 (9 PM) in `America/Los_Angeles` |
-
 | `ANTHROPIC_API_KEY` | Turns on the web check for answers the archive does not know. Without it those answers get "Try again." |
 | `VERIFY_DAILY`, `VERIFY_PLAYER` | Most look-ups a day in total (1500) and per player (40) |
 | `VERIFY_MODEL`, `VERIFY_MS` | Model (default `claude-haiku-5-5`) and how long a player waits (12000 ms) |
@@ -87,11 +107,11 @@ Each entry keeps the years it was viral (`w`) apart from the year a song came ou
 4. The game's seed picks one 1 in a Tiktokrillion from the least known tenth, so it is the same for everyone in a game and changes between games.
 5. From 30 players on a question, the real share giving each answer is blended in, with weight `n / (n + 200)`.
 
-## Before you launch publicly
+## Data notes
 
-- Entries marked with an empty `s` in `db.json` are editorial: written from general knowledge, not checked against a page. Spot-check them.
+- Entries marked with an empty `s` in `db.json` are editorial: written from general knowledge, not checked against a page.
 - The song and chart datasets are community re-uploads of a Kaggle set. Check their licenses before commercial use.
-- The name plays on both Krillion and TikTok. Get advice on trademarks before you spend money on it.
+- Not affiliated with TikTok or Krillion.
 
 ## How prompts are chosen
 
