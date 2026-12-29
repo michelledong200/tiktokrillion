@@ -1,0 +1,9 @@
+{
+  "name": "tiktokrillion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A rare-answer party game about TikTok, Musical.ly and brainrot.",
+  "scripts": { "start": "node server.js", "build:db": "node scripts/build-db.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "ws": "^8.18.0" }
+}

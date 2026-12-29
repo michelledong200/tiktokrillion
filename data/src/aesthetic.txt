@@ -1,0 +1,122 @@
+Cottagecore;cottage core|2020|88
+Dark Academia|2020|76
+Light Academia|2020|52
+E-Girl;egirl;e girl|2019|78
+E-Boy;eboy;e boy|2019|64
+VSCO Girl;vsco|2019|80
+Soft Girl|2019|58
+Clean Girl;clean girl aesthetic|2022|84
+Mob Wife;mob wife aesthetic;mobwife|2024|74
+Coastal Grandmother;coastal grandma|2022|62
+Coastal Cowgirl|2023|44
+Coquette;coquette aesthetic;bows|2023|74
+Y2K|2020|70
+Indie Kid;indie kidcore;indie|2020|38
+Goblincore|2020|40
+Fairycore;fairy core|2020|44
+Weirdcore|2021|38
+Dreamcore|2021|40
+Traumacore|2021|10
+Kidcore|2020|26
+Clowncore|2020|18
+Royalcore|2020|20
+Angelcore|2020|16
+Devilcore|2020|3
+Barbiecore|2022|54
+Balletcore;ballet core|2022|42
+Blokecore;bloke core|2022|34
+Gorpcore|2021|30
+Normcore|2014|20
+Regencycore;bridgertoncore;regency core|2021|22
+Mermaidcore|2023|28
+Tomato Girl;tomato girl summer|2023|42
+Vanilla Girl|2023|36
+Strawberry Girl;strawberry makeup;strawberry girl makeup|2023|30
+Office Siren|2024|42
+Eclectic Grandpa|2024|26
+Old Money;old money aesthetic|2021|66
+Quiet Luxury;stealth wealth|2023|50
+Twee|2022|28
+Indie Sleaze|2022|40
+Alt Girl;alt|2020|32
+Emo|2016|24
+Scene;scene kid;scenecore|2020|26
+Baddie;instagram baddie;ig baddie|2016|44
+That Girl;that girl aesthetic|2021|52
+Dark Feminine;femme fatale;dark femininity|2022|26
+Downtown Girl|2022|32
+Star Girl|2023|10
+Acubi|2022|24
+Opium;opiumcore;opium aesthetic|2022|28
+Grunge;soft grunge|2016|26
+Fairy Grunge;fairy grunge aesthetic|2021|18
+Whimsigoth|2022|28
+Cyber Y2K;cybercore;cyber|2021|12
+McBling|2021|12
+Frutiger Aero|2022|40
+Liminal Spaces;liminal space|2020|46
+Vaporwave;aesthetic vaporwave|2016|30
+Steampunk|2016|8
+Adventurecore|2020|5
+Farmcore|2020|5
+Grandmacore;grandma core;nancore|2020|14
+Goth;mall goth|2020|22
+Pastel Goth|2016|12
+Kawaii|2016|14
+Art Hoe|2017|22
+Tumblr Girl;tumblr aesthetic|2014|36
+Preppy;preppy girl;preppy pink|2021|48
+Skater Girl;skater;skater boy|2019|16
+Softboy;soft boy|2019|26
+Himcore|2022|2
+Corpcore;corporate core;corporate girlie|2023|14
+Bookish;booktok girl|2021|12
+Academia Green|2020|1
+Chaotic Academia|2020|16
+Romantic Academia|2021|10
+Cluttercore|2020|22
+Maximalism;maximalist;dopamine decor|2021|18
+Dopamine Dressing|2022|20
+Weird Girl;weird girl aesthetic|2022|22
+Beach Girl|2020|8
+Cabincore|2020|8
+Coconut Girl|2021|24
+Avant Basic|2021|10
+Night Luxe|2022|14
+Tenniscore|2021|14
+Sleazecore|2022|2
+Balaclava Trend|2021|10
+Boho;boho chic revival|2024|18
+Brat;brat summer;brat green|2024|66
+Demure|2024|30
+Western;cowboycore;cowboy core|2024|26
+Fisherman Aesthetic;sardine girl summer;fisherman core|2025|24
+Cherry Girl;cherry coded|2024|18
+Tradwife|2023|30
+Cowgirl Pink|2019|1
+Crowcore|2020|6
+Ghostcore|2020|2
+Mushroomcore;mushroom core|2020|12
+Plant Mom;plantcore|2020|6
+Cosy Girl;christmas girl;ralph lauren christmas|2025|34
+Cold Girl;im cold makeup;cold girl makeup|2022|18
+Latte Girl;latte makeup|2023|34
+Blueberry Milk Nails;blueberry milk nails;glazed donut nails|2023|38
+Performative Male|2025|38
+Labubu Core|2025|1
+Soft Life;soft life era|2022|18
+Boxer Core|2024|2
+Bloomcore|2023|1
+Bubblegum Dystopia|2021|1
+Blokette|2023|34
+Frutiger Metro|2023|28
+Scandi Girl;Scandinavian Girl|2023|24
+Castlecore|2025|22
+Starboy|2024|26
+Messy Girl|2024|24
+Corporate Goth|2020|20
+Dollette|2022|26
+Jellyfish|2024|10
+Grandpacore;eclectic grandpa|2024|26
+Bimbocore|2022|26
+Sad Girl;Tumblr Sad Girl|2014|30

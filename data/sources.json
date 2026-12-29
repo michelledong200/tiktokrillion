@@ -1,0 +1,286 @@
+{
+ "wic": {
+  "t": "Wikipedia: List of Internet challenges",
+  "u": "https://en.wikipedia.org/wiki/Banana_Sprite_challenge"
+ },
+ "wgz": {
+  "t": "Wikipedia: Glossary of 2020s slang",
+  "u": "https://en.wikipedia.org/wiki/Glossary_of_2020s_slang"
+ },
+ "gz": {
+  "t": "genz-dataset (open slang list)",
+  "u": "https://github.com/kaspercools/genz-dataset"
+ },
+ "mf26": {
+  "t": "Mental Floss: top Gen Alpha slang of 2026",
+  "u": "https://www.mentalfloss.com/language/slang/top-gen-alpha-slang-2026"
+ },
+ "c100": {
+  "t": "Top 100 TikTok accounts of 2025 (open dataset)",
+  "u": "https://github.com/lulli30/TikTok-Influencers-Clustering"
+ },
+ "bf20": {
+  "t": "BuzzFeed News: most viral dances of 2020",
+  "u": "https://www.buzzfeednews.com/article/laurenstrapagiel/most-viral-tiktok-dances-of-2020"
+ },
+ "bb20": {
+  "t": "Billboard: best musical TikTok trends of 2020",
+  "u": "https://www.billboard.com/media/lists/best-musical-tiktok-trends-2020-top-25-9492366"
+ },
+ "bf26": {
+  "t": "BuzzFeed: biggest TikTok trends of 2026",
+  "u": "https://www.buzzfeed.com/beccamonaghan/biggest-tiktok-trends-2026"
+ },
+ "cnn26": {
+  "t": "CNN: 23 memes and viral moments of 2026",
+  "u": "https://keyt.com/lifestyle/entertainment/cnn-entertainment/2026/12/19/23-memes-and-viral-moments-that-set-the-internet-on-fire-this-year/"
+ },
+ "sb26": {
+  "t": "SocialBee: TikTok trends by month, 2026",
+  "u": "https://socialbee.com/blog/tiktok-trends/"
+ },
+ "kw26": {
+  "t": "Kapwing: March 2026 TikTok trends",
+  "u": "https://www.kapwing.com/resources/march-2026-tiktok-trends-for-creators-brands/"
+ },
+ "ne26": {
+  "t": "New Engen: January 2026 TikTok trends",
+  "u": "https://newengen.com/insights/january-2026-tiktok-trends/"
+ },
+ "es26": {
+  "t": "Epidemic Sound: TikTok trends, April 2026",
+  "u": "https://www.epidemicsound.com/blog/latest-tiktok-trends/"
+ },
+ "aol25": {
+  "t": "Us Weekly and People: internet trends of 2025",
+  "u": "https://www.aol.com/articles/most-viral-tiktok-trends-2025-010012134.html"
+ },
+ "rs25": {
+  "t": "Rolling Stone: best memes of 2025",
+  "u": "https://www.rollingstone.com/culture/culture-lists/best-memes-2025-1235467154/"
+ },
+ "sk25": {
+  "t": "SheKnows: memes and trends of 2025",
+  "u": "https://www.sheknows.com/parenting/articles/1234955404/memes-social-media-trends-2025/"
+ },
+ "nbc21": {
+  "t": "NBC News: TikTok trends of 2021",
+  "u": "https://www.nbcnews.com/pop-culture/viral/are-tiktok-trends-made-years-wrap-rcna7772"
+ },
+ "bz21": {
+  "t": "BuzzFeed: best and worst TikTok trends of 2021",
+  "u": "https://www.buzzfeed.com/alexalisitza/best-worst-2021-tiktok-trends"
+ },
+ "wg21": {
+  "t": "We Got This Covered: TikTok trends of 2021",
+  "u": "https://wegotthiscovered.com/videos/the-best-and-worst-tiktok-trends-of-2021/"
+ },
+ "bw21": {
+  "t": "Black America Web: TikTok trends of 2021",
+  "u": "https://blackamericaweb.com/playlist/most-popular-tiktok-trends-2021/2/"
+ },
+ "kymdj": {
+  "t": "Know Your Meme: Don't Judge Challenge",
+  "u": "https://knowyourmeme.com/memes/dont-judge-challenge"
+ },
+ "quint": {
+  "t": "The Quint: viral challenges of 2018",
+  "u": "https://www.thequint.com/neon/mumbaikars-recreate-2018-most-viral-challenges"
+ },
+ "ib": {
+  "t": "awesome-italian-brainrot (open character list)",
+  "u": "https://github.com/balaboom123/awesome-italian-brainrot"
+ },
+ "td": {
+  "t": "TikTok Trending Tracks (open playlist dataset, 2019 to 2021)",
+  "u": "https://www.kaggle.com/yamqwe/tiktok-trending-tracks"
+ },
+ "s21": {
+  "t": "TikTok popular songs 2021 (open dataset)",
+  "u": "https://github.com/BrunoSantome/Clustering-TikTok-Songs"
+ },
+ "s22": {
+  "t": "TikTok popular songs 2022 (open dataset)",
+  "u": "https://github.com/collateralusr/Popular-Songs-of-Tiktok-in-2022"
+ },
+ "bb": {
+  "t": "Billboard TikTok Top 50, Sept 2023 to Aug 2024",
+  "u": "https://github.com/yds233013/BillboardSQL"
+ },
+ "s20": {
+  "t": "TikTok popular songs 2020 (open dataset)",
+  "u": "https://github.com/shwezin-coder/Tik_Toks_2020_kaggle"
+ },
+ "aw": {
+  "t": "Aesthetics Wiki index",
+  "u": "https://github.com/hannahramirez/AestheticWikiScrape"
+ },
+ "mt": {
+  "t": "Meme template index, ranked by Imgflip use",
+  "u": "https://github.com/theguysaccount/meme-search-engine"
+ },
+ "wip": {
+  "t": "Wikipedia: List of Internet phenomena",
+  "u": "https://en.wikipedia.org/wiki/List_of_Internet_phenomena"
+ },
+ "sab": {
+  "t": "Beebom: all brainrots in Steal a Brainrot",
+  "u": "https://beebom.com/all-brainrots-in-steal-a-brainrot/"
+ },
+ "imh": {
+  "t": "Influencer Marketing Hub: 100 TikTok creators",
+  "u": "https://influencermarketinghub.com/top-tiktok-creators/"
+ },
+ "add": {
+  "t": "Addify: top 101 TikTok influencers of 2021",
+  "u": "https://www.addify.com.au/tips/the-top-tiktok-influencers-of-2021/"
+ },
+ "hyp": {
+  "t": "Inquirer: most famous TikTokers of 2021",
+  "u": "https://usa.inquirer.net/84088/most-famous-tiktokers-to-follow"
+ },
+ "day": {
+  "t": "Daily Dot: most popular TikTok stars of 2020",
+  "u": "https://www.dailydot.com/unclick/tiktok-stars/"
+ },
+ "ed": {
+  "t": "Elite Daily: 73 trendiest TikTok recipes",
+  "u": "https://elitedaily.com/lifestyle/viral-tiktok-recipes"
+ },
+ "ao": {
+  "t": "Parade: 94 best TikTok recipes",
+  "u": "https://www.aol.com/93-tiktok-recipes-easy-actually-175501184.html"
+ },
+ "cap": {
+  "t": "Capital FM: every viral TikTok song and dance of 2020",
+  "u": "https://www.capitalfm.com/internet/best-tiktok-songs-2020-popular/"
+ },
+ "gs": {
+  "t": "GameSpot: TikTok and Icon Series dances",
+  "u": "https://www.gamespot.com/articles/fortnite-dances-all-tiktok-and-icon-series-emotes/1100-6495711/"
+ },
+ "dis19": {
+  "t": "Distractify: top TikTok dances of 2019",
+  "u": "https://www.distractify.com/p/tiktok-dances-2019"
+ },
+ "sk22": {
+  "t": "Sportskeeda: famous TikTok dances of 2022",
+  "u": "https://sportskeeda.com/pop-culture/top-10-famous-tiktok-dances"
+ },
+ "hom": {
+  "t": "House of Marketers: 27 TikTok dance challenges",
+  "u": "https://www.houseofmarketers.com/?p=7167"
+ },
+ "h100": {
+  "t": "Billboard Hot 100",
+  "u": "https://www.billboard.com/charts/hot-100/"
+ },
+ "hmk": {
+  "t": "House of Marketers: best TikTok dance challenges",
+  "u": "https://houseofmarketers.com/27-best-ever-tiktok-dance-challenges-and-trends/"
+ },
+ "mih": {
+  "t": "Music Industry How To: 55 TikTok dance songs",
+  "u": "https://www.musicindustryhowto.com/tiktok-dance-songs/"
+ },
+ "imd": {
+  "t": "Influencer Marketing Hub: 25 TikTok dance challenges",
+  "u": "https://influencermarketinghub.com/?p=103062"
+ },
+ "bfn20": {
+  "t": "BuzzFeed News: most viral TikTok dances of 2020",
+  "u": "https://www.buzzfeednews.com/article/laurenstrapagiel/most-viral-tiktok-dances-of-2020"
+ },
+ "aol94": {
+  "t": "Parade: 94 best TikTok recipes",
+  "u": "https://www.aol.com/93-tiktok-recipes-easy-actually-175501184.html"
+ },
+ "cc12": {
+  "t": "CapCut: top 12 TikTok dance challenges",
+  "u": "https://www.capcut.com/resource/best-tiktok-dance-challenges"
+ },
+ "sbk": {
+  "t": "Shane Barker: top TikTok dance challenges",
+  "u": "https://shanebarker.com/blog/tiktok-dance-challenges/"
+ },
+ "ck40": {
+  "t": "CreatorKit: 40 TikTok challenge ideas",
+  "u": "https://creatorkit.com/blog/tiktok-challenges-ideas/"
+ },
+ "enc": {
+  "t": "Encyclopedia.pub: list of internet challenges",
+  "u": "https://encyclopedia.pub/entry/history/show/80850"
+ },
+ "cst": {
+  "t": "Celebrities to Watch: 40 biggest TikTok stars",
+  "u": "https://celebrity.netboard.me/celebritiestowatch/?tab=245698"
+ },
+ "sp100": {
+  "t": "SuperProfile: top 100 paid TikTokers",
+  "u": "https://superprofile.bio/blog/top-100-paid-tiktokers"
+ },
+ "cpx": {
+  "t": "Complex: best TikTok trends and challenges",
+  "u": "https://www.complex.com/life/best-tiktok-trends-challenges-right-now"
+ },
+ "sbe": {
+  "t": "SocialBee: TikTok influencer list",
+  "u": "https://socialbee.com/blog/tiktok-influencer-list/"
+ },
+ "ss24": {
+  "t": "SongSeek: biggest TikTok songs of 2024",
+  "u": "https://songseek.com/topics/tiktok-songs/2024"
+ },
+ "ss25": {
+  "t": "SongSeek: biggest TikTok songs of 2025",
+  "u": "https://songseek.com/topics/tiktok-songs/2025"
+ },
+ "ss26": {
+  "t": "SongSeek: biggest TikTok songs of 2026",
+  "u": "https://songseek.com/topics/tiktok-songs/2026"
+ },
+ "ssfs": {
+  "t": "SongSeek: Fly Shit on TikTok",
+  "u": "https://songseek.com/song/gucci-mane-fly-shit"
+ },
+ "sss": {
+  "t": "SongSeek: TikTok sounds",
+  "u": "https://songseek.com/sounds"
+ },
+ "ssd": {
+  "t": "SongSeek: dances",
+  "u": "https://songseek.com/dances"
+ },
+ "kpl": {
+  "t": "SongSeek: memes and their songs",
+  "u": "https://songseek.com/memes"
+ },
+ "kbms": {
+  "t": "Know Your Meme: 1, 2, Buckle My Shoe",
+  "u": "https://amp.knowyourmeme.com/memes/1-2-buckle-my-shoe-3-4-buckle-some-more-5-6-nike-kicks"
+ },
+ "mi": {
+  "t": "Myinstants: trending meme sounds",
+  "u": "https://www.myinstants.com/en/trending/us/"
+ },
+ "vq": {
+  "t": "Everyday Power: famous Vine quotes",
+  "u": "https://everydaypower.com/vine-quotes/"
+ },
+ "nsl": {
+  "t": "Slangs: Gen Z word list",
+  "u": "https://www.npmjs.com/package/slangs"
+ },
+ "lex": {
+  "t": "Brainrot lexicon",
+  "u": "https://www.npmjs.com/package/@mrfentmen/brainrot-mcp"
+ },
+ "gb": {
+  "t": "GameBoost: every Steal a Brainrot character",
+  "u": "https://gameboost.com/blog/all-brainrots-steal-a-brainrot"
+ },
+ "c1k": {
+  "t": "Top 1000 TikTok creators dataset",
+  "u": "https://github.com/everyinfra/top-1000-tiktok-creators-dataset"
+ }
+}

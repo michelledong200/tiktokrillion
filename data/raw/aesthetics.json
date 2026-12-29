@@ -1,0 +1,2814 @@
+[
+{
+"n": "Vaporwave",
+"size": 200
+},
+{
+"n": "Cottagecore",
+"size": 192
+},
+{
+"n": "Dark Academia",
+"size": 172
+},
+{
+"n": "Cyberpunk",
+"size": 166
+},
+{
+"n": "Vintage",
+"size": 147
+},
+{
+"n": "Goth",
+"size": 145
+},
+{
+"n": "Naturecore",
+"size": 141
+},
+{
+"n": "Grunge",
+"size": 139
+},
+{
+"n": "Witchcore",
+"size": 137
+},
+{
+"n": "Lo-Fi",
+"size": 131
+},
+{
+"n": "Punk",
+"size": 125
+},
+{
+"n": "Y2K",
+"size": 121
+},
+{
+"n": "Pastel",
+"size": 119
+},
+{
+"n": "Animecore",
+"size": 119
+},
+{
+"n": "Kidcore",
+"size": 117
+},
+{
+"n": "Glowwave",
+"size": 115
+},
+{
+"n": "Dreamy",
+"size": 115
+},
+{
+"n": "Synthwave",
+"size": 111
+},
+{
+"n": "Fairycore",
+"size": 109
+},
+{
+"n": "Kawaii",
+"size": 107
+},
+{
+"n": "Art Academia",
+"size": 103
+},
+{
+"n": "Goblincore",
+"size": 99
+},
+{
+"n": "Nostalgiacore",
+"size": 99
+},
+{
+"n": "Cryptidcore",
+"size": 93
+},
+{
+"n": "Romantic Academia",
+"size": 93
+},
+{
+"n": "Light Academia",
+"size": 93
+},
+{
+"n": "Traumacore",
+"size": 91
+},
+{
+"n": "Woodland Goth",
+"size": 91
+},
+{
+"n": "Poolcore",
+"size": 89
+},
+{
+"n": "Bloomcore",
+"size": 87
+},
+{
+"n": "Rainbowcore",
+"size": 87
+},
+{
+"n": "Ethereal",
+"size": 87
+},
+{
+"n": "Americana",
+"size": 85
+},
+{
+"n": "New Romantic",
+"size": 85
+},
+{
+"n": "Princesscore",
+"size": 85
+},
+{
+"n": "VSCO",
+"size": 83
+},
+{
+"n": "Seapunk",
+"size": 83
+},
+{
+"n": "Boujee",
+"size": 83
+},
+{
+"n": "Weirdcore",
+"size": 81
+},
+{
+"n": "Liminal Space",
+"size": 81
+},
+{
+"n": "Urbancore",
+"size": 81
+},
+{
+"n": "McBling",
+"size": 81
+},
+{
+"n": "Indie",
+"size": 79
+},
+{
+"n": "Raver",
+"size": 79
+},
+{
+"n": "E-Girl",
+"size": 79
+},
+{
+"n": "Adventurecore",
+"size": 79
+},
+{
+"n": "After Hours",
+"size": 77
+},
+{
+"n": "Neo-Romanism",
+"size": 75
+},
+{
+"n": "Drugcore",
+"size": 75
+},
+{
+"n": "Fantasy",
+"size": 75
+},
+{
+"n": "Hippie",
+"size": 75
+},
+{
+"n": "Ocean Grunge",
+"size": 75
+},
+{
+"n": "Studyblr",
+"size": 73
+},
+{
+"n": "Emo",
+"size": 73
+},
+{
+"n": "Lolita",
+"size": 73
+},
+{
+"n": "E-Boy",
+"size": 73
+},
+{
+"n": "Frutiger Aero",
+"size": 73
+},
+{
+"n": "Tropical",
+"size": 71
+},
+{
+"n": "Baddie",
+"size": 71
+},
+{
+"n": "Modernism",
+"size": 69
+},
+{
+"n": "Earthcore",
+"size": 69
+},
+{
+"n": "Scene",
+"size": 69
+},
+{
+"n": "Comfy/Cozy",
+"size": 69
+},
+{
+"n": "Dark Paradise",
+"size": 69
+},
+{
+"n": "Mori Kei",
+"size": 67
+},
+{
+"n": "Green Academia",
+"size": 67
+},
+{
+"n": "Rainy Day",
+"size": 67
+},
+{
+"n": "Yume Kawaii",
+"size": 67
+},
+{
+"n": "Psychedelica",
+"size": 67
+},
+{
+"n": "Crowcore",
+"size": 65
+},
+{
+"n": "Victorian",
+"size": 65
+},
+{
+"n": "Nautical",
+"size": 65
+},
+{
+"n": "Steampunk",
+"size": 65
+},
+{
+"n": "Horror",
+"size": 63
+},
+{
+"n": "Forestpunk",
+"size": 63
+},
+{
+"n": "Art Hoe",
+"size": 63
+},
+{
+"n": "Studyplace",
+"size": 63
+},
+{
+"n": "Babygirl",
+"size": 63
+},
+{
+"n": "Cabincore",
+"size": 63
+},
+{
+"n": "Foodie",
+"size": 63
+},
+{
+"n": "Cyberdelic",
+"size": 63
+},
+{
+"n": "Cryptkeepercore",
+"size": 63
+},
+{
+"n": "Pastel Goth",
+"size": 63
+},
+{
+"n": "Angelcore",
+"size": 61
+},
+{
+"n": "Nu-Metal",
+"size": 61
+},
+{
+"n": "Hot Topic",
+"size": 61
+},
+{
+"n": "Yami Kawaii",
+"size": 59
+},
+{
+"n": "Science Academia",
+"size": 59
+},
+{
+"n": "Fairy Academia",
+"size": 59
+},
+{
+"n": "Pastel Academia",
+"size": 59
+},
+{
+"n": "Ballet Academia",
+"size": 59
+},
+{
+"n": "Lovecore",
+"size": 59
+},
+{
+"n": "Nerd",
+"size": 56
+},
+{
+"n": "Preppy",
+"size": 56
+},
+{
+"n": "Fairy Tale",
+"size": 56
+},
+{
+"n": "Coffinwood",
+"size": 56
+},
+{
+"n": "Devilcore",
+"size": 56
+},
+{
+"n": "Androgynous",
+"size": 56
+},
+{
+"n": "Cottagegore",
+"size": 56
+},
+{
+"n": "Sanriocore",
+"size": 56
+},
+{
+"n": "Mosscore",
+"size": 56
+},
+{
+"n": "Camp",
+"size": 54
+},
+{
+"n": "Metal",
+"size": 54
+},
+{
+"n": "Weeaboo",
+"size": 54
+},
+{
+"n": "High School Dream",
+"size": 54
+},
+{
+"n": "Summer",
+"size": 54
+},
+{
+"n": "Brocore",
+"size": 54
+},
+{
+"n": "Vampire",
+"size": 54
+},
+{
+"n": "Dragoncore",
+"size": 54
+},
+{
+"n": "Vacation Dadcore",
+"size": 54
+},
+{
+"n": "Holosexual",
+"size": 54
+},
+{
+"n": "Femme Fatale",
+"size": 52
+},
+{
+"n": "Kingcore",
+"size": 52
+},
+{
+"n": "Sadpeople",
+"size": 52
+},
+{
+"n": "Dual Kawaii",
+"size": 52
+},
+{
+"n": "Auroracore",
+"size": 52
+},
+{
+"n": "Dark Fantasy",
+"size": 52
+},
+{
+"n": "Unicorncore",
+"size": 52
+},
+{
+"n": "Old Web",
+"size": 52
+},
+{
+"n": "Minimalism",
+"size": 52
+},
+{
+"n": "Southern Gothic",
+"size": 52
+},
+{
+"n": "Dazecore",
+"size": 52
+},
+{
+"n": "Royalcore",
+"size": 50
+},
+{
+"n": "Princecore",
+"size": 50
+},
+{
+"n": "Deathrock",
+"size": 50
+},
+{
+"n": "Surf Crush",
+"size": 50
+},
+{
+"n": "Mallgoth",
+"size": 50
+},
+{
+"n": "Corporate",
+"size": 50
+},
+{
+"n": "Superflat Pop",
+"size": 50
+},
+{
+"n": "Darkest Academia",
+"size": 50
+},
+{
+"n": "Hellenic",
+"size": 50
+},
+{
+"n": "Geek",
+"size": 50
+},
+{
+"n": "Sparklecore",
+"size": 50
+},
+{
+"n": "Gothic",
+"size": 50
+},
+{
+"n": "Cyberprep",
+"size": 50
+},
+{
+"n": "Trad Goth",
+"size": 50
+},
+{
+"n": "Glam Rock",
+"size": 48
+},
+{
+"n": "Post-Punk",
+"size": 48
+},
+{
+"n": "Kinderwhore",
+"size": 48
+},
+{
+"n": "Dark Naturalism",
+"size": 48
+},
+{
+"n": "Cyberghetto",
+"size": 48
+},
+{
+"n": "Cartooncore",
+"size": 48
+},
+{
+"n": "Chic Modernist",
+"size": 48
+},
+{
+"n": "Babycore",
+"size": 48
+},
+{
+"n": "Retro-Futurism",
+"size": 48
+},
+{
+"n": "City Pop",
+"size": 48
+},
+{
+"n": "Hyperpop",
+"size": 48
+},
+{
+"n": "Mythpunk",
+"size": 48
+},
+{
+"n": "Hipster",
+"size": 48
+},
+{
+"n": "Romantic Goth",
+"size": 48
+},
+{
+"n": "Witch House",
+"size": 48
+},
+{
+"n": "Gyaru",
+"size": 48
+},
+{
+"n": "Cuddle Party",
+"size": 46
+},
+{
+"n": "Stripcore",
+"size": 46
+},
+{
+"n": "Decora",
+"size": 46
+},
+{
+"n": "Gloomcore",
+"size": 46
+},
+{
+"n": "Happycore",
+"size": 46
+},
+{
+"n": "Nymphet",
+"size": 46
+},
+{
+"n": "Art Nouveau",
+"size": 46
+},
+{
+"n": "Junglecore",
+"size": 46
+},
+{
+"n": "Hip-Hop",
+"size": 46
+},
+{
+"n": "Pop",
+"size": 46
+},
+{
+"n": "Morute",
+"size": 46
+},
+{
+"n": "Knightcore",
+"size": 44
+},
+{
+"n": "Delicate Sweet",
+"size": 44
+},
+{
+"n": "Atompunk",
+"size": 44
+},
+{
+"n": "Normcore",
+"size": 44
+},
+{
+"n": "Purple",
+"size": 44
+},
+{
+"n": "New Age",
+"size": 44
+},
+{
+"n": "Casino",
+"size": 44
+},
+{
+"n": "Medicalcore",
+"size": 44
+},
+{
+"n": "Romantic Italian",
+"size": 44
+},
+{
+"n": "Mind Murder",
+"size": 44
+},
+{
+"n": "Cybergoth",
+"size": 44
+},
+{
+"n": "Plant Mom",
+"size": 44
+},
+{
+"n": "Dullcore",
+"size": 44
+},
+{
+"n": "Spacecore",
+"size": 44
+},
+{
+"n": "Gothic Lolita",
+"size": 44
+},
+{
+"n": "Italian Mafia",
+"size": 44
+},
+{
+"n": "Afrofuturism",
+"size": 44
+},
+{
+"n": "Vintage Parisian",
+"size": 44
+},
+{
+"n": "Country",
+"size": 42
+},
+{
+"n": "Alternative",
+"size": 42
+},
+{
+"n": "Club",
+"size": 42
+},
+{
+"n": "Tweencore",
+"size": 42
+},
+{
+"n": "Fairy Kei",
+"size": 42
+},
+{
+"n": "Cult Party Kei",
+"size": 42
+},
+{
+"n": "Shabby Chic",
+"size": 42
+},
+{
+"n": "Warmcore",
+"size": 42
+},
+{
+"n": "Batcore",
+"size": 42
+},
+{
+"n": "Dieselpunk",
+"size": 42
+},
+{
+"n": "Classic Academia",
+"size": 42
+},
+{
+"n": "Queencore",
+"size": 42
+},
+{
+"n": "Abstract Tech",
+"size": 42
+},
+{
+"n": "Autumn",
+"size": 42
+},
+{
+"n": "Softie",
+"size": 42
+},
+{
+"n": "Craftcore",
+"size": 42
+},
+{
+"n": "Anglo Gothic",
+"size": 42
+},
+{
+"n": "Halloween",
+"size": 42
+},
+{
+"n": "Crackhead",
+"size": 40
+},
+{
+"n": "Musical Academia",
+"size": 40
+},
+{
+"n": "Scrapper",
+"size": 40
+},
+{
+"n": "Theatre Academia",
+"size": 40
+},
+{
+"n": "Spring",
+"size": 40
+},
+{
+"n": "Groundcore",
+"size": 40
+},
+{
+"n": "Fashwave",
+"size": 40
+},
+{
+"n": "Hermaphroditus",
+"size": 40
+},
+{
+"n": "Indie Kid",
+"size": 40
+},
+{
+"n": "Acidwave",
+"size": 40
+},
+{
+"n": "Party Animal",
+"size": 40
+},
+{
+"n": "Icepunk",
+"size": 40
+},
+{
+"n": "Midwest Gothic",
+"size": 40
+},
+{
+"n": "Hatecore",
+"size": 40
+},
+{
+"n": "Reefwave",
+"size": 40
+},
+{
+"n": "Suburban Gothic",
+"size": 40
+},
+{
+"n": "Vulture Culture",
+"size": 40
+},
+{
+"n": "Flapper",
+"size": 40
+},
+{
+"n": "Gurokawa",
+"size": 40
+},
+{
+"n": "Cleancore",
+"size": 40
+},
+{
+"n": "Chav",
+"size": 38
+},
+{
+"n": "Pirate",
+"size": 38
+},
+{
+"n": "Rusticcore",
+"size": 38
+},
+{
+"n": "Barbiecore",
+"size": 38
+},
+{
+"n": "Alien",
+"size": 38
+},
+{
+"n": "Coffee House/Cafe",
+"size": 38
+},
+{
+"n": "Bastardcore",
+"size": 38
+},
+{
+"n": "Adventure pulp",
+"size": 38
+},
+{
+"n": "Scrapbook",
+"size": 38
+},
+{
+"n": "Visual Kei",
+"size": 38
+},
+{
+"n": "Slimepunk",
+"size": 38
+},
+{
+"n": "Pearly",
+"size": 38
+},
+{
+"n": "Post-Apocalyptic",
+"size": 38
+},
+{
+"n": "Lounge",
+"size": 38
+},
+{
+"n": "Art Deco",
+"size": 38
+},
+{
+"n": "Erokawa",
+"size": 36
+},
+{
+"n": "Western",
+"size": 36
+},
+{
+"n": "Ghostcore",
+"size": 36
+},
+{
+"n": "Miniaturecore",
+"size": 36
+},
+{
+"n": "ElectroPop 08",
+"size": 36
+},
+{
+"n": "Romanticism",
+"size": 36
+},
+{
+"n": "Rococo",
+"size": 36
+},
+{
+"n": "Classicism",
+"size": 36
+},
+{
+"n": "Campcore",
+"size": 36
+},
+{
+"n": "Prairiecore",
+"size": 36
+},
+{
+"n": "Hustlewave",
+"size": 36
+},
+{
+"n": "Baroque",
+"size": 36
+},
+{
+"n": "Northerness",
+"size": 36
+},
+{
+"n": "Cryptid Academia",
+"size": 36
+},
+{
+"n": "Mushroomcore",
+"size": 36
+},
+{
+"n": "Cyberpop",
+"size": 36
+},
+{
+"n": "Dionysism",
+"size": 36
+},
+{
+"n": "Fairy Grunge",
+"size": 36
+},
+{
+"n": "70s Disco",
+"size": 36
+},
+{
+"n": "Larme Kei",
+"size": 36
+},
+{
+"n": "Witchy Academia",
+"size": 36
+},
+{
+"n": "Ravencore",
+"size": 36
+},
+{
+"n": "Heatwave",
+"size": 36
+},
+{
+"n": "Macaute",
+"size": 36
+},
+{
+"n": "Rangercore",
+"size": 36
+},
+{
+"n": "Chaotic Academia",
+"size": 36
+},
+{
+"n": "Magical Girls",
+"size": 36
+},
+{
+"n": "Golden Hour",
+"size": 34
+},
+{
+"n": "Trailer Park Princess",
+"size": 34
+},
+{
+"n": "Wanderlust",
+"size": 34
+},
+{
+"n": "Bubblegum Witch",
+"size": 34
+},
+{
+"n": "Honeycore",
+"size": 34
+},
+{
+"n": "Avant-garde",
+"size": 34
+},
+{
+"n": "Clowncore",
+"size": 34
+},
+{
+"n": "Maidcore",
+"size": 34
+},
+{
+"n": "Technozen",
+"size": 34
+},
+{
+"n": "Skater",
+"size": 34
+},
+{
+"n": "Technocore",
+"size": 34
+},
+{
+"n": "Tiki",
+"size": 34
+},
+{
+"n": "Gothcore",
+"size": 34
+},
+{
+"n": "Pale Grunge",
+"size": 34
+},
+{
+"n": "Writer Academia",
+"size": 34
+},
+{
+"n": "Gorecore",
+"size": 34
+},
+{
+"n": "Bardcore",
+"size": 34
+},
+{
+"n": "Hallyu",
+"size": 34
+},
+{
+"n": "Futurism",
+"size": 34
+},
+{
+"n": "Decopunk",
+"size": 34
+},
+{
+"n": "Yandere",
+"size": 34
+},
+{
+"n": "Hispanicore",
+"size": 32
+},
+{
+"n": "Smilecore",
+"size": 32
+},
+{
+"n": "Playboy",
+"size": 32
+},
+{
+"n": "Voidpunk",
+"size": 32
+},
+{
+"n": "Dark Nautical",
+"size": 32
+},
+{
+"n": "SacriCore",
+"size": 32
+},
+{
+"n": "Kuromicore",
+"size": 32
+},
+{
+"n": "Winter",
+"size": 32
+},
+{
+"n": "Indie Sleaze",
+"size": 32
+},
+{
+"n": "Lightningwave",
+"size": 32
+},
+{
+"n": "Cyber Minimalism",
+"size": 32
+},
+{
+"n": "Gen X Soft Club",
+"size": 32
+},
+{
+"n": "Surrealism",
+"size": 32
+},
+{
+"n": "Drainer",
+"size": 32
+},
+{
+"n": "Tenwave",
+"size": 32
+},
+{
+"n": "Cartelcore",
+"size": 32
+},
+{
+"n": "Soggy",
+"size": 32
+},
+{
+"n": "Laborwave",
+"size": 32
+},
+{
+"n": "Old Money",
+"size": 32
+},
+{
+"n": "Medieval Fantasy",
+"size": 32
+},
+{
+"n": "Game Night",
+"size": 32
+},
+{
+"n": "Pixiecore",
+"size": 32
+},
+{
+"n": "Glitch",
+"size": 30
+},
+{
+"n": "Metrosexual",
+"size": 30
+},
+{
+"n": "Lunarpunk",
+"size": 30
+},
+{
+"n": "Bohemian",
+"size": 30
+},
+{
+"n": "Thriftcore",
+"size": 30
+},
+{
+"n": "Wizardcore",
+"size": 30
+},
+{
+"n": "Selkiecore",
+"size": 30
+},
+{
+"n": "Hikecore",
+"size": 30
+},
+{
+"n": "Solarpunk",
+"size": 30
+},
+{
+"n": "Poetcore",
+"size": 30
+},
+{
+"n": "Gadgetpunk",
+"size": 30
+},
+{
+"n": "Greaser",
+"size": 30
+},
+{
+"n": "Christcore",
+"size": 30
+},
+{
+"n": "Memphis",
+"size": 30
+},
+{
+"n": "Film Noir",
+"size": 30
+},
+{
+"n": "De Stijl",
+"size": 30
+},
+{
+"n": "Milk",
+"size": 30
+},
+{
+"n": "Werewolf",
+"size": 30
+},
+{
+"n": "Stoner",
+"size": 30
+},
+{
+"n": "Corporate Memphis",
+"size": 30
+},
+{
+"n": "Acid Pixie",
+"size": 30
+},
+{
+"n": "Rollerwave",
+"size": 30
+},
+{
+"n": "Beatnik",
+"size": 30
+},
+{
+"n": "Bubblegum Bitch",
+"size": 30
+},
+{
+"n": "Biopunk",
+"size": 30
+},
+{
+"n": "Royal Abomination",
+"size": 30
+},
+{
+"n": "Slutcore",
+"size": 30
+},
+{
+"n": "Theatre Kids",
+"size": 30
+},
+{
+"n": "Cheiron Crush",
+"size": 30
+},
+{
+"n": "Villaincore",
+"size": 28
+},
+{
+"n": "Virgo's Tears",
+"size": 28
+},
+{
+"n": "Victorian Goth",
+"size": 28
+},
+{
+"n": "Pop Art",
+"size": 28
+},
+{
+"n": "Europunk",
+"size": 28
+},
+{
+"n": "Photorealism",
+"size": 28
+},
+{
+"n": "Pastel Punk",
+"size": 28
+},
+{
+"n": "R&B",
+"size": 28
+},
+{
+"n": "Ragecore",
+"size": 28
+},
+{
+"n": "Pin-up",
+"size": 28
+},
+{
+"n": "Club Kids",
+"size": 28
+},
+{
+"n": "Surreal Memer",
+"size": 28
+},
+{
+"n": "Britpop",
+"size": 28
+},
+{
+"n": "Cubism",
+"size": 28
+},
+{
+"n": "Bubble Bujo",
+"size": 28
+},
+{
+"n": "Beach Bunny",
+"size": 28
+},
+{
+"n": "Desertwave",
+"size": 28
+},
+{
+"n": "Dethereal",
+"size": 28
+},
+{
+"n": "Girl-Next-Door",
+"size": 28
+},
+{
+"n": "Zombiecore",
+"size": 28
+},
+{
+"n": "Karencore",
+"size": 28
+},
+{
+"n": "Incel",
+"size": 28
+},
+{
+"n": "Jamcore",
+"size": 28
+},
+{
+"n": "Classic Lolita",
+"size": 28
+},
+{
+"n": "Paleocore",
+"size": 28
+},
+{
+"n": "Post-Impressionism",
+"size": 26
+},
+{
+"n": "Vibrant Academia",
+"size": 26
+},
+{
+"n": "Teddies",
+"size": 26
+},
+{
+"n": "Metalcore",
+"size": 26
+},
+{
+"n": "Sukeban",
+"size": 26
+},
+{
+"n": "Cultcore",
+"size": 26
+},
+{
+"n": "Breakcore",
+"size": 26
+},
+{
+"n": "Bimbo Casual",
+"size": 26
+},
+{
+"n": "Military",
+"size": 26
+},
+{
+"n": "Avant Apocalypse",
+"size": 26
+},
+{
+"n": "Waldorf",
+"size": 26
+},
+{
+"n": "Neo-Tokyo",
+"size": 26
+},
+{
+"n": "Hexatron",
+"size": 26
+},
+{
+"n": "Soft Grunge",
+"size": 26
+},
+{
+"n": "Metalheart",
+"size": 26
+},
+{
+"n": "MTV Green Sky",
+"size": 26
+},
+{
+"n": "Cargopunk",
+"size": 26
+},
+{
+"n": "Racaille",
+"size": 26
+},
+{
+"n": "Trashcore",
+"size": 26
+},
+{
+"n": "Tomboy",
+"size": 26
+},
+{
+"n": "Cagole",
+"size": 26
+},
+{
+"n": "Party Kei",
+"size": 26
+},
+{
+"n": "Trillwave",
+"size": 26
+},
+{
+"n": "Changelingcore",
+"size": 26
+},
+{
+"n": "Jersey Shore",
+"size": 26
+},
+{
+"n": "Pretty preppy",
+"size": 26
+},
+{
+"n": "Pop Kei",
+"size": 26
+},
+{
+"n": "Shoegaze",
+"size": 26
+},
+{
+"n": "Black",
+"size": 26
+},
+{
+"n": "Techwear",
+"size": 24
+},
+{
+"n": "Rogue core",
+"size": 24
+},
+{
+"n": "La Sape",
+"size": 24
+},
+{
+"n": "Oshare Kei",
+"size": 24
+},
+{
+"n": "Miami Metro",
+"size": 24
+},
+{
+"n": "Neko",
+"size": 24
+},
+{
+"n": "Femboy",
+"size": 24
+},
+{
+"n": "Juggalo",
+"size": 24
+},
+{
+"n": "Fawncore",
+"size": 24
+},
+{
+"n": "Bubble Goth",
+"size": 24
+},
+{
+"n": "Spiritcore",
+"size": 24
+},
+{
+"n": "Purism",
+"size": 24
+},
+{
+"n": "New Money",
+"size": 24
+},
+{
+"n": "Folk Punk",
+"size": 24
+},
+{
+"n": "Mod",
+"size": 24
+},
+{
+"n": "Suprematism",
+"size": 24
+},
+{
+"n": "Nu-Goth",
+"size": 24
+},
+{
+"n": "Wetcore",
+"size": 24
+},
+{
+"n": "Trenchcore",
+"size": 24
+},
+{
+"n": "Constructivism",
+"size": 24
+},
+{
+"n": "Nice Guy",
+"size": 24
+},
+{
+"n": "Nintencore",
+"size": 24
+},
+{
+"n": "Voidcore",
+"size": 24
+},
+{
+"n": "Anemoiacore",
+"size": 24
+},
+{
+"n": "Health Goth",
+"size": 24
+},
+{
+"n": "Sovietwave",
+"size": 24
+},
+{
+"n": "Dreamcore",
+"size": 24
+},
+{
+"n": "Old Hollywood",
+"size": 24
+},
+{
+"n": "Soft Apocalypse",
+"size": 24
+},
+{
+"n": "Lil Girl",
+"size": 24
+},
+{
+"n": "American Pioneers",
+"size": 24
+},
+{
+"n": "Tinycore",
+"size": 24
+},
+{
+"n": "Fauvism",
+"size": 24
+},
+{
+"n": "Hauntology",
+"size": 24
+},
+{
+"n": "Grandparentcore",
+"size": 24
+},
+{
+"n": "Internet Academia",
+"size": 24
+},
+{
+"n": "Candycore",
+"size": 24
+},
+{
+"n": "Impressionism",
+"size": 24
+},
+{
+"n": "Scoutcore",
+"size": 24
+},
+{
+"n": "Common White Girl",
+"size": 24
+},
+{
+"n": "Dark Nymphet",
+"size": 24
+},
+{
+"n": "White",
+"size": 24
+},
+{
+"n": "Kimoicore",
+"size": 24
+},
+{
+"n": "Furry",
+"size": 22
+},
+{
+"n": "VSCO Preppy",
+"size": 22
+},
+{
+"n": "Waif",
+"size": 22
+},
+{
+"n": "Wild Child",
+"size": 22
+},
+{
+"n": "Mommy's on-the-phonecore",
+"size": 22
+},
+{
+"n": "Rivethead",
+"size": 22
+},
+{
+"n": "Snowdrop",
+"size": 22
+},
+{
+"n": "Kogal",
+"size": 22
+},
+{
+"n": "Analog Horror",
+"size": 22
+},
+{
+"n": "Shadowcore",
+"size": 22
+},
+{
+"n": "Pixel Cutie",
+"size": 22
+},
+{
+"n": "Golden Age of Detective Fiction",
+"size": 22
+},
+{
+"n": "Bronzepunk",
+"size": 22
+},
+{
+"n": "Christian Girl Autumn",
+"size": 22
+},
+{
+"n": "Major League Gaming",
+"size": 22
+},
+{
+"n": "Biker",
+"size": 22
+},
+{
+"n": "Queercore",
+"size": 22
+},
+{
+"n": "Key West Kitten",
+"size": 22
+},
+{
+"n": "Teslapunk",
+"size": 22
+},
+{
+"n": "New Wave",
+"size": 22
+},
+{
+"n": "Cassette Futurism",
+"size": 22
+},
+{
+"n": "Mall Ninja",
+"size": 22
+},
+{
+"n": "Urban Fantasy",
+"size": 22
+},
+{
+"n": "Grey",
+"size": 22
+},
+{
+"n": "2000's Autumn",
+"size": 22
+},
+{
+"n": "Sandalpunk",
+"size": 22
+},
+{
+"n": "Feralcore",
+"size": 22
+},
+{
+"n": "Pink Princess",
+"size": 22
+},
+{
+"n": "Shibuya Punk",
+"size": 22
+},
+{
+"n": "Bodikon",
+"size": 22
+},
+{
+"n": "Peach",
+"size": 22
+},
+{
+"n": "Schoolgirl Lifestyle",
+"size": 22
+},
+{
+"n": "Dolly Kei",
+"size": 22
+},
+{
+"n": "Softgirl",
+"size": 22
+},
+{
+"n": "Daydreampunk",
+"size": 22
+},
+{
+"n": "Glam Girl",
+"size": 22
+},
+{
+"n": "Bookstore Girl",
+"size": 22
+},
+{
+"n": "Roma",
+"size": 22
+},
+{
+"n": "Sleepycore",
+"size": 20
+},
+{
+"n": "Softboy",
+"size": 20
+},
+{
+"n": "Mall Pop",
+"size": 20
+},
+{
+"n": "Yanki",
+"size": 20
+},
+{
+"n": "Angura Kei",
+"size": 20
+},
+{
+"n": "2014-era tumblr",
+"size": 20
+},
+{
+"n": "Anti-Fashion",
+"size": 20
+},
+{
+"n": "Peoplehood",
+"size": 20
+},
+{
+"n": "Expressionism",
+"size": 20
+},
+{
+"n": "Goblin Academia",
+"size": 20
+},
+{
+"n": "Lagenlook",
+"size": 20
+},
+{
+"n": "Vectorheart",
+"size": 20
+},
+{
+"n": "Trendercore",
+"size": 20
+},
+{
+"n": "Funky Seasons",
+"size": 20
+},
+{
+"n": "Bosozoku",
+"size": 20
+},
+{
+"n": "Nerdcore",
+"size": 20
+},
+{
+"n": "Sloanies",
+"size": 20
+},
+{
+"n": "Biohazard",
+"size": 20
+},
+{
+"n": "Plaguecore",
+"size": 20
+},
+{
+"n": "Hydrogen",
+"size": 20
+},
+{
+"n": "Wormcore",
+"size": 20
+},
+{
+"n": "English Major",
+"size": 20
+},
+{
+"n": "Frogcore",
+"size": 20
+},
+{
+"n": "Salvagepunk",
+"size": 20
+},
+{
+"n": "Heistcore",
+"size": 20
+},
+{
+"n": "Darkcore",
+"size": 20
+},
+{
+"n": "Arabfunny",
+"size": 20
+},
+{
+"n": "Wonderland",
+"size": 20
+},
+{
+"n": "Shā mǎ tè",
+"size": 20
+},
+{
+"n": "Yakuza",
+"size": 20
+},
+{
+"n": "Havencore",
+"size": 20
+},
+{
+"n": "Neon Academia",
+"size": 20
+},
+{
+"n": "Horror Academia",
+"size": 20
+},
+{
+"n": "Pixelscape",
+"size": 20
+},
+{
+"n": "Regency",
+"size": 20
+},
+{
+"n": "Nanopunk",
+"size": 20
+},
+{
+"n": "Athlete",
+"size": 20
+},
+{
+"n": "Electro Swing",
+"size": 20
+},
+{
+"n": "Nihilcore",
+"size": 20
+},
+{
+"n": "Diner",
+"size": 20
+},
+{
+"n": "Steelpunk",
+"size": 20
+},
+{
+"n": "Shironuri",
+"size": 20
+},
+{
+"n": "Oceanboy",
+"size": 20
+},
+{
+"n": "Rock",
+"size": 20
+},
+{
+"n": "Vorticism",
+"size": 20
+},
+{
+"n": "Lustcore",
+"size": 20
+},
+{
+"n": "Antique Grunge",
+"size": 20
+},
+{
+"n": "Kawaii Gamer",
+"size": 18
+},
+{
+"n": "Snow Bunny",
+"size": 18
+},
+{
+"n": "Neo - Vikings",
+"size": 18
+},
+{
+"n": "Red",
+"size": 18
+},
+{
+"n": "Gamine",
+"size": 18
+},
+{
+"n": "Asian Baby Girl",
+"size": 18
+},
+{
+"n": "Lightcore",
+"size": 18
+},
+{
+"n": "Dracopunk",
+"size": 18
+},
+{
+"n": "Tinkercore",
+"size": 18
+},
+{
+"n": "Mad Scientist",
+"size": 18
+},
+{
+"n": "Queer Academia",
+"size": 18
+},
+{
+"n": "Concore",
+"size": 18
+},
+{
+"n": "Fanfare",
+"size": 18
+},
+{
+"n": "Carnivalcore",
+"size": 18
+},
+{
+"n": "Rotcore",
+"size": 18
+},
+{
+"n": "Cybergrunge",
+"size": 18
+},
+{
+"n": "Hime Lolita",
+"size": 18
+},
+{
+"n": "Jungle Grunge",
+"size": 18
+},
+{
+"n": "Villagecore",
+"size": 18
+},
+{
+"n": "Clockpunk",
+"size": 18
+},
+{
+"n": "Teethcore",
+"size": 18
+},
+{
+"n": "DarkErrorcore",
+"size": 18
+},
+{
+"n": "Arts and Crafts Movement",
+"size": 18
+},
+{
+"n": "Fantasy Astronomy",
+"size": 18
+},
+{
+"n": "Matcha Minimalism",
+"size": 18
+},
+{
+"n": "Tupinipunk",
+"size": 18
+},
+{
+"n": "Grandmacore",
+"size": 18
+},
+{
+"n": "Simp",
+"size": 18
+},
+{
+"n": "Regional Gothic",
+"size": 18
+},
+{
+"n": "Roaring 20s",
+"size": 18
+},
+{
+"n": "Stimwave",
+"size": 18
+},
+{
+"n": "MS Paint",
+"size": 18
+},
+{
+"n": "That Girl",
+"size": 18
+},
+{
+"n": "Spy Fiction",
+"size": 18
+},
+{
+"n": "Neomilitarism",
+"size": 18
+},
+{
+"n": "Youthquake",
+"size": 18
+},
+{
+"n": "Ratcore",
+"size": 18
+},
+{
+"n": "Duckcore",
+"size": 18
+},
+{
+"n": "Shanzhai",
+"size": 18
+},
+{
+"n": "Realism",
+"size": 18
+},
+{
+"n": "Soft Macabre",
+"size": 18
+},
+{
+"n": "Equestrian",
+"size": 18
+},
+{
+"n": "Meatcore",
+"size": 18
+},
+{
+"n": "Terrorwave",
+"size": 18
+},
+{
+"n": "Afro-Victorian",
+"size": 18
+},
+{
+"n": "Luxurious Baddie",
+"size": 18
+},
+{
+"n": "Soft Baddie",
+"size": 18
+},
+{
+"n": "BDSM",
+"size": 16
+},
+{
+"n": "Danish Pastel",
+"size": 16
+},
+{
+"n": "Joyride",
+"size": 16
+},
+{
+"n": "2 Tone",
+"size": 16
+},
+{
+"n": "Midwest Emo",
+"size": 16
+},
+{
+"n": "American Revolution",
+"size": 16
+},
+{
+"n": "Nazi Chic",
+"size": 16
+},
+{
+"n": "Cripplepunk",
+"size": 16
+},
+{
+"n": "Kid Science",
+"size": 16
+},
+{
+"n": "Monkeycore",
+"size": 16
+},
+{
+"n": "Gamercore",
+"size": 16
+},
+{
+"n": "2K Animecore",
+"size": 16
+},
+{
+"n": "Fluowave",
+"size": 16
+},
+{
+"n": "Historical Americana",
+"size": 16
+},
+{
+"n": "Randumb",
+"size": 16
+},
+{
+"n": "1950s Suburbia",
+"size": 16
+},
+{
+"n": "Blue",
+"size": 16
+},
+{
+"n": "Celtic",
+"size": 16
+},
+{
+"n": "Yellow",
+"size": 16
+},
+{
+"n": "Utopian Scholastic",
+"size": 16
+},
+{
+"n": "Stonepunk",
+"size": 16
+},
+{
+"n": "Southern Belle",
+"size": 16
+},
+{
+"n": "Karasu Zoku",
+"size": 16
+},
+{
+"n": "Otherkin",
+"size": 16
+},
+{
+"n": "Real Life Super Hero",
+"size": 16
+},
+{
+"n": "Massivecockcore",
+"size": 16
+},
+{
+"n": "Quality Tumblr",
+"size": 16
+},
+{
+"n": "Bizarro Fiction",
+"size": 16
+},
+{
+"n": "Swordpunk",
+"size": 16
+},
+{
+"n": "Ulzzang",
+"size": 16
+},
+{
+"n": "Spriggancore",
+"size": 16
+},
+{
+"n": "Twee",
+"size": 16
+},
+{
+"n": "Magewave",
+"size": 16
+},
+{
+"n": "Sweet Lolita",
+"size": 16
+},
+{
+"n": "Green",
+"size": 16
+},
+{
+"n": "Labcore",
+"size": 16
+},
+{
+"n": "Old Memecore",
+"size": 16
+},
+{
+"n": "Thrasher",
+"size": 14
+},
+{
+"n": "Pink",
+"size": 14
+},
+{
+"n": "Dark Jock",
+"size": 14
+},
+{
+"n": "Italo Disco",
+"size": 14
+},
+{
+"n": "VARIOUSXYZ",
+"size": 14
+},
+{
+"n": "Indicolite",
+"size": 14
+},
+{
+"n": "Sizz",
+"size": 14
+},
+{
+"n": "Tumblewave",
+"size": 14
+},
+{
+"n": "Technical Scene",
+"size": 14
+},
+{
+"n": "Vaporcottage",
+"size": 14
+},
+{
+"n": "Intel Core",
+"size": 14
+},
+{
+"n": "Crustpunk",
+"size": 14
+},
+{
+"n": "Aetherpunk",
+"size": 14
+},
+{
+"n": "French Girl",
+"size": 14
+},
+{
+"n": "Gyaruo",
+"size": 14
+},
+{
+"n": "Robotics Kids",
+"size": 14
+},
+{
+"n": "Agropeople",
+"size": 14
+},
+{
+"n": "Yankeecore",
+"size": 14
+},
+{
+"n": "Deathcore",
+"size": 14
+},
+{
+"n": "Mote Kei",
+"size": 14
+},
+{
+"n": "Indie Minimalism",
+"size": 14
+},
+{
+"n": "Wabi-Sabi",
+"size": 14
+},
+{
+"n": "Ancient Egypt",
+"size": 14
+},
+{
+"n": "Grey Academia",
+"size": 14
+},
+{
+"n": "New England Gothic",
+"size": 14
+},
+{
+"n": "Prehistoricore",
+"size": 14
+},
+{
+"n": "Swenkas",
+"size": 14
+},
+{
+"n": "Ocean Academia",
+"size": 14
+},
+{
+"n": "Palewave",
+"size": 14
+},
+{
+"n": "Bombacore",
+"size": 14
+},
+{
+"n": "Takenokozoku",
+"size": 14
+},
+{
+"n": "Black-Holed Meme",
+"size": 14
+},
+{
+"n": "Grandmillenial",
+"size": 12
+},
+{
+"n": "Haussmann Paris",
+"size": 12
+},
+{
+"n": "Pastel Minimalism",
+"size": 12
+},
+{
+"n": "Medieval",
+"size": 12
+},
+{
+"n": "Weathercore",
+"size": 12
+},
+{
+"n": "Nuclearcore",
+"size": 12
+},
+{
+"n": "Corporate Punk",
+"size": 12
+},
+{
+"n": "C-Pop",
+"size": 12
+},
+{
+"n": "Lit Kid",
+"size": 12
+},
+{
+"n": "Web Creep",
+"size": 12
+},
+{
+"n": "Hi-NRG",
+"size": 12
+},
+{
+"n": "Music",
+"size": 12
+},
+{
+"n": "I'm 14 and this is deep",
+"size": 12
+},
+{
+"n": "Futago",
+"size": 12
+},
+{
+"n": "Schizowave",
+"size": 12
+},
+{
+"n": "Unliminal Space",
+"size": 12
+},
+{
+"n": "Pride flags",
+"size": 12
+},
+{
+"n": "Cholo",
+"size": 12
+},
+{
+"n": "Christmas",
+"size": 12
+},
+{
+"n": "CyberneticPunk",
+"size": 12
+},
+{
+"n": "Ukiyo-e",
+"size": 12
+},
+{
+"n": "Cyan",
+"size": 12
+},
+{
+"n": "Gorpcore",
+"size": 12
+},
+{
+"n": "Gopnikcore",
+"size": 12
+},
+{
+"n": "Colourful Black",
+"size": 10
+},
+{
+"n": "Stilyagi",
+"size": 10
+},
+{
+"n": "Emancicore",
+"size": 10
+},
+{
+"n": "Maximalism",
+"size": 10
+},
+{
+"n": "Libertywave",
+"size": 10
+},
+{
+"n": "Progressive Academia",
+"size": 10
+},
+{
+"n": "Dungeon Synth",
+"size": 10
+},
+{
+"n": "Berniewave",
+"size": 10
+},
+{
+"n": "Miscellaneous Academia",
+"size": 10
+},
+{
+"n": "Rural China",
+"size": 10
+},
+{
+"n": "Azure",
+"size": 10
+},
+{
+"n": "Visuals",
+"size": 10
+},
+{
+"n": "Skinheads",
+"size": 10
+},
+{
+"n": "Indigo",
+"size": 10
+},
+{
+"n": "Pastelslime Hospitalcore",
+"size": 10
+},
+{
+"n": "Tanbi Kei",
+"size": 10
+},
+{
+"n": "Spring Green",
+"size": 10
+},
+{
+"n": "Wuxia",
+"size": 10
+},
+{
+"n": "Post-rock",
+"size": 10
+},
+{
+"n": "Traditional Romanian",
+"size": 10
+},
+{
+"n": "Brown",
+"size": 10
+},
+{
+"n": "Powwow Step",
+"size": 10
+},
+{
+"n": "Violet",
+"size": 10
+},
+{
+"n": "Suffix Meaning",
+"size": 10
+},
+{
+"n": "Viking",
+"size": 10
+},
+{
+"n": "Macademia",
+"size": 10
+},
+{
+"n": "Anglocore",
+"size": 10
+},
+{
+"n": "King Gas",
+"size": 10
+},
+{
+"n": "Chartreuse",
+"size": 10
+},
+{
+"n": "Grindhouse",
+"size": 10
+},
+{
+"n": "Hackercore",
+"size": 10
+},
+{
+"n": "Magenta",
+"size": 10
+},
+{
+"n": "Onii Kei",
+"size": 10
+},
+{
+"n": "LI-core",
+"size": 10
+},
+{
+"n": "Ero guro",
+"size": 10
+},
+{
+"n": "Pachuco",
+"size": 10
+},
+{
+"n": "Peaky Blinders",
+"size": 10
+},
+{
+"n": "Pastel Gore",
+"size": 10
+},
+{
+"n": "Gull Girl",
+"size": 10
+},
+{
+"n": "Orange",
+"size": 10
+},
+{
+"n": "Salon Kei",
+"size": 10
+},
+{
+"n": "Sharpies",
+"size": 10
+},
+{
+"n": "Traditional Korean",
+"size": 10
+},
+{
+"n": "Hermitpunk",
+"size": 10
+},
+{
+"n": "Mulchcore",
+"size": 10
+},
+{
+"n": "Void-Meme",
+"size": 10
+},
+{
+"n": "Rose",
+"size": 10
+},
+{
+"n": "Philosophy",
+"size": 10
+}
+]

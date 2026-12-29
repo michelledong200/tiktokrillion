@@ -1,0 +1,99 @@
+# popularity set by hand where a list gives a word but not how well known it is: kind:name|1-100
+slang:Smh|44
+slang:IRL|38
+slang:TBH|46
+slang:TFW|26
+slang:JK|40
+slang:IMO|34
+slang:WTH|30
+slang:ILY|40
+slang:G2G|30
+slang:FFS|22
+slang:Fire|48
+slang:Basic|40
+slang:Peak|38
+slang:Baddie|46
+slang:E-girl|42
+slang:E-boy|40
+slang:Body count|36
+slang:Mom|24
+slang:Dad|12
+slang:Gas|34
+slang:Bars|30
+slang:Edge|22
+slang:Gooning|38
+slang:Dih|34
+slang:Cracked|32
+slang:Geeked|28
+slang:Washed|30
+slang:Finesse|26
+slang:Rage-bait|38
+slang:Slop|32
+slang:Ball knowledge|28
+slang:Canon event|42
+slang:Big back|40
+slang:Drag|26
+slang:Word|22
+slang:Big brain|22
+slang:Acoustic|24
+slang:Artistic|14
+slang:Skull emoji|34
+slang:Loudly crying emoji|24
+slang:Son|18
+slang:Owned|20
+slang:Function|16
+slang:Ion|18
+slang:Buns|24
+slang:Bussy|18
+slang:Smash|24
+slang:Pink flags|16
+slang:Good boy|16
+slang:Asl|20
+slang:I Can't Even|28
+slang:I'm Weak|24
+slang:Smol|22
+slang:Oomf|26
+slang:Ship|42
+slang:Love Bombing|32
+slang:Gen Alpha|32
+slang:Nothing ever happens|18
+slang:Wilted flower emoji|26
+slang:Polyester|10
+slang:Sleeping On|18
+slang:Big Mad|18
+slang:Sturdy|22
+creator:Selena Gomez|45
+creator:Kevin Hart|40
+creator:Hailey Bieber|44
+creator:Huda Beauty|36
+creator:Marques Brownlee|40
+creator:Alan Chikin Chow|34
+creator:Younes Zarou|26
+creator:Daniel LaBelle|34
+creator:Drew Binsky|22
+creator:Cassey Ho|26
+creator:Willie Salim|18
+dance:YMCA|48
+dance:That's What I Want|34
+dance:Taste|30
+dance:U Can't Touch This|36
+dance:Talk Dirty|26
+dance:Zoom|18
+dance:Unavailable|24
+meme:Ryan Gosling|34
+meme:Iceberg|32
+meme:Two Buttons|44
+meme:Always You Three|10
+food:Uncrustables|30
+song:Barbie World|44
+song:Santa Tell Me|38
+song:Family Affair|34
+song:Light Switch|34
+song:Guess|36
+song:Meet The Grahams|36
+song:Thunderstruck|36
+song:Cotton Eye Joe|38
+song:double take|34
+song:Judas|34
+song:Sour Candy|22
+song:Self Control|40

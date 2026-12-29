@@ -1,0 +1,79 @@
+{
+ "seed": "daily-2026-12-28",
+ "ids": [
+  "name-a-tiktok-trend-e5k46",
+  "name-a-viral-tiktok-sound-1hfhb",
+  "name-anything-that-went-viral-on-tiktok-1c0qy",
+  "name-a-viral-challenge-17res",
+  "name-a-viral-slang-term-1tivh",
+  "name-an-aesthetic-1psnc",
+  "name-a-tiktok-song-by-drake-kanye-west-f-143ae",
+  "name-a-meme-1654a",
+  "name-a-tiktok-dance-or-challenge-7nykx",
+  "name-something-viral-from-the-musical-ly-aijrr"
+ ],
+ "tik": {
+  "name-a-tiktok-trend-e5k46": "challenge:book-bucket-challenge",
+  "name-a-viral-tiktok-sound-1hfhb": "song:if-i-die",
+  "name-anything-that-went-viral-on-tiktok-1c0qy": "song:kakaibabe",
+  "name-a-viral-challenge-17res": "challenge:little-drummer-boy-challenge",
+  "name-a-viral-slang-term-1tivh": "slang:not-you",
+  "name-an-aesthetic-1psnc": "aesthetic:berniewave",
+  "name-a-tiktok-song-by-drake-kanye-west-f-143ae": "song:cant-say",
+  "name-a-meme-1654a": "meme:bert-is-evil",
+  "name-a-tiktok-dance-or-challenge-7nykx": "dance:single-ladies",
+  "name-something-viral-from-the-musical-ly-aijrr": "meme:tron-guy"
+ },
+ "extra": [
+  {
+   "id": "name-a-viral-challenge-17res",
+   "q": "Name a viral challenge.",
+   "f": "challenge",
+   "w": {
+    "k": [
+     "challenge"
+    ],
+    "k2": [
+     "trend",
+     "dance",
+     "challenge"
+    ]
+   },
+   "pk": []
+  },
+  {
+   "id": "name-a-viral-slang-term-1tivh",
+   "q": "Name a viral slang term.",
+   "f": "slang",
+   "w": {
+    "k": [
+     "slang"
+    ],
+    "k2": [
+     "meme",
+     "sound",
+     "brainrot",
+     "trend"
+    ]
+   },
+   "pk": []
+  },
+  {
+   "id": "name-a-tiktok-song-by-drake-kanye-west-f-143ae",
+   "q": "Name a TikTok song by Drake, Kanye West, Future or Travis Scott.",
+   "f": "by",
+   "w": {
+    "k": [
+     "song"
+    ],
+    "by": [
+     "drake",
+     "kanye west",
+     "future",
+     "travis scott"
+    ]
+   },
+   "pk": []
+  }
+ ]
+}
