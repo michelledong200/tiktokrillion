@@ -7,8 +7,8 @@
   else root.TikGame = factory(root.TikRules);
 })(typeof self !== 'undefined' ? self : this, function (Rules) {
   'use strict';
-  const { EPOCH } = Rules;
-  const ROUNDS = 10, PACK_ROUNDS = 10, SECS = 25, GRACE = 1500, CHECKS = 3; // CHECKS: web look-ups one player can start in one round
+  const { EPOCH, ROUNDS } = Rules;
+  const PACK_ROUNDS = ROUNDS, SECS = 25, GRACE = 1500, CHECKS = 3; // CHECKS: web look-ups one player can start in one round
   const dayNo = (d) => Math.round((Date.parse(d) - Date.parse(EPOCH)) / 864e5) + 1;
 
   // text is what the player typed; not = suggestions they already turned down

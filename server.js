@@ -38,6 +38,18 @@ if (sql.prepare('PRAGMA user_version').get().user_version < 3) {
   for (const tb of ['daily', 'archive']) for (const d of sql.prepare(`SELECT day, p, rows FROM ${tb}`).all()) { const rows = JSON.parse(d.rows).map((r) => ({ ...r, points: r.tier < 0 ? 0 : Engine.TIERS[r.tier].points })), t = rows.reduce((a, r) => a + r.points, 0); sql.prepare(`UPDATE ${tb} SET rows=?, score=? WHERE day=? AND p=?`).run(JSON.stringify(rows), t, d.day, d.p); sql.prepare('UPDATE players SET best=MAX(best,?) WHERE id=?').run(t, d.p); }
   sql.exec('PRAGMA user_version=3');
 }
+// climbs went from ten questions to seven: finished ones keep their first seven answers, so every score has the same maximum. The old results stay in the ten_* tables
+if (sql.prepare('PRAGMA user_version').get().user_version < 4) {
+  sql.exec('BEGIN'); for (const tb of ['players', 'daily', 'archive', 'packs', 'drafts']) sql.exec(`CREATE TABLE IF NOT EXISTS ten_${tb} AS SELECT * FROM ${tb}`);
+  const N = Rules.ROUNDS, sum = (l) => l.reduce((a, r) => a + (r.points || 0), 0); sql.exec('UPDATE players SET best=0; DELETE FROM packs');
+  for (const d of sql.prepare("SELECT p, k, v FROM drafts").all()) { // half-finished climbs already past question seven are done
+    const v = JSON.parse(d.v); if (v.i < N) continue; sql.prepare('DELETE FROM drafts WHERE p=? AND k=?').run(d.p, d.k); const day = /^daily-(.+)$/.exec(d.k); if (!day) continue;
+    const l = v.rows.slice(0, N).map((r) => ({ q: r.q, name: r.name || null, tier: r.ok ? r.tier : -1, points: r.points || 0 })), today1 = day[1] === Rules.dailyDay(Date.now(), TZ, HOUR);
+    if (sql.prepare(`INSERT OR IGNORE INTO ${today1 ? 'daily' : 'archive'} VALUES(?,?,?,?)`).run(day[1], d.p, sum(l), JSON.stringify(l)).changes) { sql.prepare('UPDATE players SET games=games+1 WHERE id=?').run(d.p); if (today1) sql.prepare('UPDATE players SET streak=CASE WHEN last_daily=? THEN streak+1 ELSE 1 END, last_daily=? WHERE id=?').run(Rules.shift(day[1], -1), day[1], d.p); }
+  }
+  for (const tb of ['daily', 'archive']) for (const d of sql.prepare(`SELECT day, p, rows FROM ${tb}`).all()) { const l = JSON.parse(d.rows).slice(0, N), t = sum(l); sql.prepare(`UPDATE ${tb} SET rows=?, score=? WHERE day=? AND p=?`).run(JSON.stringify(l), t, d.day, d.p); sql.prepare('UPDATE players SET best=MAX(best,?) WHERE id=?').run(t, d.p); }
+  sql.exec('PRAGMA user_version=4; COMMIT');
+}
 const P = {}; const run = (s, ...a) => (P[s] = P[s] || sql.prepare(s)).run(...a), one = (s, ...a) => (P[s] = P[s] || sql.prepare(s)).get(...a), all = (s, ...a) => (P[s] = P[s] || sql.prepare(s)).all(...a);
 if ((one("SELECT v FROM meta WHERE k='stamp'") || {}).v !== engine.stamp) { sql.exec('DELETE FROM drafts'); run("INSERT OR REPLACE INTO meta VALUES('stamp',?)", engine.stamp); } // new question set: half-finished climbs would point at the wrong prompts
 const iso = () => new Date().toISOString();
@@ -192,7 +204,7 @@ const wait = (r, ms, fn) => { clearTimeout(r.timer); r.timer = setTimeout(fn, ms
 function shout(pid, answer, tier) { const p = one('SELECT name FROM players WHERE id=?', pid); if (!p) return; const m = JSON.stringify({ t: 'shout', name: p.name, answer, tier }); for (const w of wss.clients) if (w.pid && w.pid !== pid && !w.room && w.readyState === 1) w.send(m); }
 const seat = (x) => ({ id: x.id, name: x.name, avatar: x.avatar, score: x.score, on: x.on, locked: !!x.ans });
 function state(r, to) { const m = { t: 'room', code: r.code, pub: r.pub, mode: r.mode, host: r.host, phase: r.phase, pack: r.pack, rounds: r.rounds, i: r.i, players: [...r.players.values()].map(seat), ...(r.phase === 'question' ? { q: r.qs[r.i].q, secs: SECS, left: Math.max(0, r.end - Date.now()) } : {}) }; for (const x of r.players.values()) if (!to || to === x.id) tell(x.id, { ...m, you: x.id }); }
-function newRoom(host, o = {}) { let code; do code = id(4).toUpperCase(); while (rooms.has(code)); const r = { code, pub: !!o.pub, mode: o.mode === 'hot' ? 'hot' : 'race', host, phase: 'lobby', pack: engine.packs[o.pack] ? o.pack : 'mix', rounds: [3, 5, 7, 10].includes(o.rounds) ? o.rounds : 5, i: 0, players: new Map(), qs: [], used: new Set() }; rooms.set(code, r); return r; }
+function newRoom(host, o = {}) { let code; do code = id(4).toUpperCase(); while (rooms.has(code)); const r = { code, pub: !!o.pub, mode: o.mode === 'hot' ? 'hot' : 'race', host, phase: 'lobby', pack: engine.packs[o.pack] ? o.pack : 'mix', rounds: [3, 5, 7].includes(o.rounds) ? o.rounds : 5, i: 0, players: new Map(), qs: [], used: new Set() }; rooms.set(code, r); return r; }
 function enter(r, pid) {
   const p = one('SELECT name, avatar FROM players WHERE id=?', pid), old = r.players.get(pid);
   if (!old && r.players.size >= MAX) return tell(pid, { t: 'oops', m: 'That room is full (10 players).' });

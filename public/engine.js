@@ -3,10 +3,10 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./rules.js'));
   else root.TikEngine = factory(root.TikRules);
-})(typeof self !== 'undefined' ? self : this, function (R) {
+})(typeof self !== 'undefined' ? self : this, function (Rules) {
   'use strict';
 
-  const { TIERS } = R;
+  const { TIERS } = Rules;
   const PACK_OF = { memes: ['meme', 'brainrot', 'slang'], people: ['creator', 'artist'], trends: ['trend', 'aesthetic', 'dance', 'challenge', 'food', 'era', 'recent'], music: ['song', 'sound', 'artist', 'by', 'genre', 'title'] }, MUSIC = ['song', 'artist', 'by', 'genre', 'title'];
   const MIN_TIER = 50;      // verified answers every ordinary tier must hold, or the prompt is not used
   const UNSOURCED_CAP = 3;  // a real answer nobody has sourced yet still counts, up to Creator
@@ -244,13 +244,13 @@
     // Every day follows from the days before it, back to the first; days already played are stored in db.sets and never change.
     function daily(day) {
       if (days.has(day)) return days.get(day); const sets = db.sets || {}, start = Object.keys(sets).sort()[0] || day, last = new Map(); if (day < start) return build(day, last, 0);
-      let out; for (let t = Date.parse(start), i = 1; ; t += 864e5, i++) { const d = new Date(t).toISOString().slice(0, 10); out = days.get(d); if (!out) { out = sets[d] ? sets[d].map((x) => qById.get(x)).filter(Boolean) : build(d, last, i); days.set(d, out); } for (const q of out) last.set(q.id, i); if (d >= day) return out; }
+      let out; for (let t = Date.parse(start), i = 1; ; t += 864e5, i++) { const d = new Date(t).toISOString().slice(0, 10); out = days.get(d); if (!out) { out = sets[d] ? sets[d].map((x) => qById.get(x)).filter(Boolean).slice(0, Rules.ROUNDS) : build(d, last, i); days.set(d, out); } for (const q of out) last.set(q.id, i); if (d >= day) return out; }
     }
     function build(d, last, i) {
-      const r = rng('set-' + d), got = lanes.map((src, k) => { const l = shuffle([...src], r).sort((a, b) => (last.get(a.id) || 0) - (last.get(b.id) || 0)), c = {}, out = [];
-        for (let rest = Math.ceil(src.length / 5) - 1; out.length < 5 && rest >= 0; rest--) for (let cap = 1; cap <= (rest ? 2 : 5); cap++) for (const q of l) if (out.length < 5 && !out.includes(q) && (c[q.f] || 0) < cap && (!last.has(q.id) || i - last.get(q.id) > rest)) { c[q.f] = (c[q.f] || 0) + 1; out.push(q); }
+      const r = rng('set-' + d), got = lanes.map((src, k) => { const need = k === i % lanes.length ? Math.ceil(Rules.ROUNDS / 2) : Math.floor(Rules.ROUNDS / 2), l = shuffle([...src], r).sort((a, b) => (last.get(a.id) || 0) - (last.get(b.id) || 0)), c = {}, out = [];
+        for (let rest = Math.ceil(src.length / (Rules.ROUNDS / 2)) - 1; out.length < need && rest >= 0; rest--) for (let cap = 1; cap <= (rest ? 2 : need); cap++) for (const q of l) if (out.length < need && !out.includes(q) && (c[q.f] || 0) < cap && (!last.has(q.id) || i - last.get(q.id) > rest)) { c[q.f] = (c[q.f] || 0) + 1; out.push(q); }
         return shuffle(out, r); });
-      const a = got[i % got.length], b = got[(i + 1) % got.length], out = []; for (let j = 0; j < 5; j++) { if (a[j]) out.push(a[j]); if (b[j] && b !== a) out.push(b[j]); } return out;
+      const a = got[i % got.length], b = got[(i + 1) % got.length], out = []; for (let j = 0; j < Rules.ROUNDS; j++) { if (a[j]) out.push(a[j]); if (b[j] && b !== a) out.push(b[j]); } return out.slice(0, Rules.ROUNDS);
     }
 
     // the page that backs an entry, for showing next to a result

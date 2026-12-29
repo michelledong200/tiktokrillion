@@ -14,6 +14,7 @@
     { id: 'tikrillion', name: '1 in a Tiktokrillion', points: 100, min: 101, c: '#ffe36e', say: 'The one hidden answer in each prompt' },
   ];
   const TOP = TIERS[5].points;
+  const ROUNDS = 7; // questions in every climb: daily, archive, unlimited, packs and challenges. Also the longest race
   // the Chronically Online Scale: at = lowest whole percent of the maximum score
   const SCALE = [
     { at: 0, name: 'Offline', c: '#7fc26a', say: ['You opened the app once, by accident.', 'Your grandma has a longer watch history.', 'The algorithm has no idea who you are.'] },
@@ -36,5 +37,5 @@
   function dailyDay(now, zone = ZONE, hour = RESET) { const p = {}; for (const x of new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now)) p[x.type] = x.value; let d = `${p.year}-${p.month}-${p.day}`; if (+p.hour < hour) d = shift(d, -1); return d < EPOCH ? EPOCH : d; }
   // the moment the next set opens
   function nextReset(now, zone, hour) { const d = dailyDay(now, zone, hour); let a = now, b = now + 50 * 3600e3; while (b - a > 1000) { const m = Math.floor((a + b) / 2); if (dailyDay(m, zone, hour) === d) a = m; else b = m; } return Math.round(b / 6e4) * 6e4; }
-  return { EPOCH, RESET, ZONE, shift, dailyDay, nextReset, TIERS, TOP, SCALE, online, followers };
+  return { EPOCH, RESET, ZONE, shift, dailyDay, nextReset, ROUNDS, TIERS, TOP, SCALE, online, followers };
 });

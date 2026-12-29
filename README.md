@@ -7,7 +7,7 @@ A multiplayer trivia game about TikTok, memes and brainrot. Any right answer sco
 | | |
 |---|---|
 | ![Home screen: a hoverboard rider in a pixel city at night](docs/home.png) | ![A round asking the player to name an aesthetic, with a countdown](docs/question.png) |
-| ![A rare answer lights up every window in the city gold](docs/reveal.png) | ![The rider higher up, in the Cloud District](docs/clouds.png) |
+| ![A rare answer lights up every window in the city gold](docs/reveal.png) | ![The results screen: a score of 390 out of 700, rated Chronically Online](docs/results.png) |
 
 ## What's inside
 
@@ -17,7 +17,7 @@ A multiplayer trivia game about TikTok, memes and brainrot. Any right answer sco
 - **A 23,000+ entry archive** built by script from open datasets and published lists. Every prompt has at least 400 sourced answers across six rarity tiers.
 - **A daily puzzle** that is the same for everyone, changes at 9 PM Pacific and doesn't repeat a prompt within three days.
 - **Pixel art drawn in code** on a canvas: no image files in the game itself.
-- **40 automated tests** covering matching, scoring, daily sets and live rooms.
+- **43 automated tests** covering matching, scoring, daily sets and live rooms.
 
 **Stack:** Node.js, WebSockets, SQLite, vanilla JavaScript, Canvas, Claude API, Docker, Railway. The server has one runtime dependency (`ws`) and there is no front-end framework or build step.
 
@@ -78,9 +78,9 @@ Set a spending limit on the API key. Each new answer costs one model call with u
 
 | Mode | What it is |
 |---|---|
-| Daily Climb | Ten prompts, 25 seconds each, same for everyone, one try. Leaving halfway keeps the clock running. After every round the rider climbs to the new height |
-| Unlimited | Ten random prompts, as often as you like |
-| Packs | Four themed climbs of ten prompts, progress saved |
+| Daily Climb | Seven prompts, 25 seconds each, same for everyone, one try. Leaving halfway keeps the clock running. After every round the rider climbs to the new height |
+| Unlimited | Seven random prompts, as often as you like |
+| Packs | Four themed climbs of seven prompts, progress saved |
 | Archive | Past Daily Climbs. Day 01 is the `EPOCH` date in `public/rules.js` |
 | Race | Same prompt for everyone, answers revealed together. Private room, random match or one device |
 | Low Battery | Take turns on one prompt while a phone dies. No repeats, two lives, rare answers earn a life back |
@@ -116,4 +116,4 @@ Each entry keeps the years it was viral (`w`) apart from the year a song came ou
 
 ## How prompts are chosen
 
-The daily set is five prompts about TikTok culture and five about music. Each day takes the prompts that have rested longest, so none returns within three days. Days already played are frozen in `db.sets` when the archive is rebuilt. Unlimited games and rooms avoid the prompts of the last two games. `/healthz/rooms` checks that online rooms can be reached.
+Every climb is seven prompts (`ROUNDS` in `public/rules.js`). The daily set alternates between TikTok culture and music, and the two take turns having the extra prompt. Each day takes the prompts that have rested longest, so none returns within three days. Days already played are frozen in `db.sets` when the archive is rebuilt. Unlimited games and rooms avoid the prompts of the last two games. `/healthz/rooms` checks that online rooms can be reached.

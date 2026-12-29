@@ -21,7 +21,7 @@ test('the archive is never served to players', async () => { for (const f of ['/
 
 test('daily game: scoring, one attempt, board, saved finds', async () => {
   const { token } = await api('hello', { name: 'Dee', avatar: 2 }); let s = await api('start', { token, mode: 'daily' }); await api('next', { token, gid: s.gid }); await new Promise((r) => setTimeout(r, 300)); s = await api('start', { token, mode: 'daily' }); assert.equal((await api('next', { token, gid: s.gid })).left < 24800, true, 'reloading does not reset the clock'); let total = 0, last;
-  for (let i = 0; i < 10; i++) { const q = await api('next', { token, gid: s.gid }); const bad = await api('answer', { token, gid: s.gid, text: 'zzz qqq xxx' }); assert.equal(bad.final, false); const tier = i === 0 ? 5 : i % 4; last = await api('answer', { token, gid: s.gid, text: ansOf(q.q, tier, s.seed) }); assert.equal(last.row.tier, tier, q.q); total += E.TIERS[tier].points; assert.ok(!('entry' in last.row)); }
+  for (let i = 0; i < 7; i++) { const q = await api('next', { token, gid: s.gid }); const bad = await api('answer', { token, gid: s.gid, text: 'zzz qqq xxx' }); assert.equal(bad.final, false); const tier = i === 0 ? 5 : i % 4; last = await api('answer', { token, gid: s.gid, text: ansOf(q.q, tier, s.seed) }); assert.equal(last.row.tier, tier, q.q); total += E.TIERS[tier].points; assert.ok(!('entry' in last.row)); }
   assert.equal(last.done, true); assert.equal(last.total, total); assert.equal(last.end.rank, 1); assert.equal(last.end.newBest, true);
   assert.equal((await api('start', { token, mode: 'daily' })).played, true);
   const look = await api('browse', { token, i: 0, text: '' }); assert.equal(look.tik.tier, 5); assert.ok(look.items.length > 10); assert.equal((await api('browse', { token, i: 2, day: (await api('hello', { token })).me.today, text: '' })).tik.tier, 5); const spy = await api('hello', { name: 'Spy' }); await assert.rejects(api('browse', { token: spy.token, i: 0 })); await assert.rejects(api('browse', { token: spy.token, i: 0, day: spy.me.today })); const c = await api('collection', { token }); assert.equal(c.me.streak, 1); assert.equal(c.finds[0].tier, 5); const rec = await api('records', { token }); assert.equal(rec.firsts[0].name, 'Dee');
@@ -63,7 +63,7 @@ test('quick match pairs strangers and starts by itself', async () => {
 });
 
 test('packs save progress, the archive refuses today, friends share a board', async () => {
-  const a = await api('hello', { name: 'Pia' }), b = await api('hello', { name: 'Quin' }), t = a.token; let s = await api('start', { token: t, mode: 'pack', pack: 'people' }); assert.equal(s.n, 10); assert.equal(a.me.sizes.people, 10);
+  const a = await api('hello', { name: 'Pia' }), b = await api('hello', { name: 'Quin' }), t = a.token; let s = await api('start', { token: t, mode: 'pack', pack: 'people' }); assert.equal(s.n, 7); assert.equal(a.me.sizes.people, 7);
   for (let i = 0; i < 3; i++) { const q = await api('next', { token: t, gid: s.gid }); await api('answer', { token: t, gid: s.gid, text: ansOf(q.q, 2) }); }
   s = await api('start', { token: t, mode: 'pack', pack: 'people' }); assert.deepEqual([s.i, s.total, s.rows.length], [3, 90, 3]); assert.equal((await api('profile', { token: t })).me.packs.people.i, 3);
   await assert.rejects(api('start', { token: t, mode: 'archive', day: a.me.today })); await assert.rejects(api('start', { token: t, mode: 'archive', day: '2020-01-01' }));
