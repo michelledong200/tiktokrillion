@@ -1,7 +1,7 @@
 // Tiktokrillion server: static files, one-player API, multiplayer rooms, matchmaking, SQLite storage.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { DatabaseSync } = require('node:sqlite');
-const { WebSocketServer } = require('ws');
+const { WebSocket, WebSocketServer } = require('ws');
 const Engine = require('./public/engine.js'), Rules = require('./public/rules.js'), Game = require('./public/game.js'), Hot = require('./public/hot.js'), Verify = require('./public/verify.js'), claude = require('./claude.js');
 
 const PORT = +process.env.PORT || 3000, DB_FILE = process.env.DB_FILE || path.join(__dirname, 'tikrillion.sqlite');
@@ -157,6 +157,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (url.pathname === '/healthz') return send(200, { ok: true });
+  if (url.pathname === '/healthz/rooms') return roomsCheck().then((r) => send(r.ok ? 200 : 503, r));
   if (url.pathname === '/') { res.writeHead(200, { 'content-type': TYPES['.html'], 'cache-control': 'no-cache' }); return res.end(fs.readFileSync(path.join(__dirname, 'public/index.html'), 'utf8').replace('<!--server-->', '<script>window.TIK_SERVER=1</script>').replace(/<meta name="claude:search"[^>]*>/, '<meta name="description" content="A rare-answer game about TikTok, memes and brainrot. How chronically online are you?"><meta property="og:title" content="Tiktokrillion"><meta property="og:description" content="How chronically online are you?">')); }
   let f = url.pathname;
   const file = path.normalize(path.join(__dirname, 'public', f));
@@ -165,6 +166,18 @@ const server = http.createServer((req, res) => {
 });
 
 // ---------- rooms ----------
+// Status check: two connections go out to the site's public address and back in, like two players would, and share a room. Reused for a minute.
+let checked = null, checkedAt = 0;
+function roomsCheck() {
+  if (checked && Date.now() - checkedAt < 60e3) return checked; checkedAt = Date.now();
+  const host = process.env.RAILWAY_PUBLIC_DOMAIN, at = host ? `wss://${host}/ws` : `ws://127.0.0.1:${server.address().port}/ws`, open = [], made = [];
+  const player = (first, on) => { const { token } = hello({ name: 'Status check' }), w = new WebSocket(at, { handshakeTimeout: 8000 }); open.push(w); made.push(sha(token)); w.on('open', () => w.send(JSON.stringify({ t: 'auth', token }))); w.on('message', (d) => { const m = JSON.parse(d); if (m.t === 'hi') w.send(JSON.stringify(first)); else on(m); }); return w; };
+  return (checked = new Promise((ok) => {
+    const done = (r) => { clearTimeout(t); for (const w of open) { if (w.readyState === 1) w.send(JSON.stringify({ t: 'leave' })); w.close(); } setTimeout(() => made.forEach((k) => run('DELETE FROM players WHERE token=?', k)), 2000); ok({ ...r, through: host || 'local' }); };
+    const bad = (e) => done({ ok: false, error: String(e.message || e) }), t = setTimeout(() => bad('timed out'), 12e3); let two = false;
+    player({ t: 'create' }, (m) => { if (m.t !== 'room') return; if (m.players.length === 2) return done({ ok: true, players: 2 }); if (!two) { two = true; player({ t: 'join', code: m.code }, () => {}).on('error', bad); } }).on('error', bad);
+  }));
+}
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 2048 }), rooms = new Map(), socks = new Map(); // player id -> socket
 const MAX = 10; const queues = { race: { q: [], timer: null, at: 0 }, hot: { q: [], timer: null, at: 0 } };
 const tell = (pid, m) => { const w = socks.get(pid); if (w && w.readyState === 1) w.send(JSON.stringify(m)); };
