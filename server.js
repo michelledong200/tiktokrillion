@@ -7,6 +7,7 @@ const Engine = require('./public/engine.js'), Rules = require('./public/rules.js
 const PORT = +process.env.PORT || 3000, DB_FILE = process.env.DB_FILE || path.join(__dirname, 'tikrillion.sqlite');
 const REVEAL_SCALE = process.env.FAST ? 0.05 : 1; // tests shorten the pauses between phases
 const SECS = +process.env.ROUND_SECS || Game.SECS;
+const Stats = require('./stats.js');
 const engine = Engine.create(JSON.parse(fs.readFileSync(path.join(__dirname, 'public/db.json'), 'utf8')));
 const id = (n) => { const A = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; while (s.length < n) s += A[crypto.randomInt(A.length)]; return s; };
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -157,6 +158,11 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (url.pathname === '/healthz') return send(200, { ok: true });
+  if (url.pathname === '/stats' && process.env.STATS_KEY) {
+    const auth = req.headers.authorization;
+    if (!Stats.allowed(auth, process.env.STATS_KEY)) { const slow = auth && limited('s' + ipOf(req), 5); res.writeHead(slow ? 429 : 401, { ...(slow ? {} : { 'www-authenticate': 'Basic realm="Tiktokrillion stats"' }), 'cache-control': 'no-store' }); return res.end(slow ? 'Too many tries. Wait a few seconds.' : 'Password needed.'); }
+    res.writeHead(200, { 'content-type': TYPES['.html'], 'cache-control': 'no-store' }); return res.end(Stats.page(Stats.numbers(all, TZ)));
+  }
   if (url.pathname === '/healthz/rooms') return roomsCheck().then((r) => send(r.ok ? 200 : 503, r));
   if (url.pathname === '/') { res.writeHead(200, { 'content-type': TYPES['.html'], 'cache-control': 'no-cache' }); return res.end(fs.readFileSync(path.join(__dirname, 'public/index.html'), 'utf8').replace('<!--server-->', '<script>window.TIK_SERVER=1</script>').replace(/<meta name="claude:search"[^>]*>/, '<meta name="description" content="A rare-answer game about TikTok, memes and brainrot. How chronically online are you?"><meta property="og:title" content="Tiktokrillion"><meta property="og:description" content="How chronically online are you?">')); }
   let f = url.pathname;

@@ -45,6 +45,7 @@ It is one Node process with a SQLite file, so use a host that keeps a server run
 | `DB_FILE` | Where the SQLite file lives. Put it on the persistent disk |
 | `TRUST_PROXY=1` | Set when a proxy sits in front, so rate limits use the real visitor address |
 | `DAILY_TZ`, `DAILY_HOUR` | When a new daily set opens: default 21 (9 PM) in `America/Los_Angeles` |
+| `STATS_KEY` | Password for the private numbers page at `/stats`. Without it the page does not exist |
 | `ANTHROPIC_API_KEY` | Turns on the web check for answers the archive does not know. Without it those answers get "Try again." |
 | `VERIFY_DAILY`, `VERIFY_PLAYER` | Most look-ups a day in total (1500) and per player (40) |
 | `VERIFY_MODEL`, `VERIFY_MS` | Model (default `claude-haiku-5-5`) and how long a player waits (12000 ms) |
