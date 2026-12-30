@@ -30,7 +30,7 @@
   }
   const digits = (n) => n.split(' ').map((w) => NUM[w] || w).join(' ');
   // text-speak and dropped letters: "luv u 2" = "love you to", "talkin" = "talking"
-  const SOFT = { u:'you', ur:'your', youre:'your', r:'are', luv:'love', n:'and', nd:'and', w:'with', wit:'with', da:'the', tha:'the', dat:'that', dis:'this', gurl:'girl', gworl:'girl', gurls:'girls', cuz:'because', bc:'because', im:'i am', ima:'imma', wanna:'want to', gonna:'going to', gotta:'got to', thru:'through', tho:'though', nite:'night', tonite:'tonight', lil:'little', bby:'baby', til:'till', ok:'okay', pt:'part', '2':'to', two:'to', too:'to', '4':'for', four:'for', st:'saint', dr:'doctor', mr:'mister', mrs:'missus' };
+  const SOFT = { u:'you', ur:'your', youre:'your', r:'are', luv:'love', n:'and', nd:'and', w:'with', wit:'with', da:'the', tha:'the', dat:'that', dis:'this', gurl:'girl', gworl:'girl', gurls:'girls', cuz:'because', bc:'because', im:'i am', ima:'imma', wanna:'want to', gonna:'going to', gotta:'got to', thru:'through', tho:'though', nite:'night', tonite:'tonight', lil:'little', bby:'baby', til:'till', ok:'okay', thats:'that is', its:'it is', hes:'he is', shes:'she is', whats:'what is', dont:'do not', cant:'can not', wont:'will not', isnt:'is not', aint:'is not', pt:'part', '2':'to', two:'to', too:'to', '4':'for', four:'for', st:'saint', dr:'doctor', mr:'mister', mrs:'missus' };
   const soft = (n) => n.split(' ').map((w) => SOFT[w] || (w.length > 4 && w.endsWith('in') ? w + 'g' : w)).join(' ');
   // "bought a stanley cup", "making dalgona coffee": the thing itself is the answer
   const DID = /^(?:people |they |we |i )?(?:started |tried |began )?(?:buy|bought|buying|make|made|making|get|got|getting|eat|ate|eating|drink|drank|drinking|read|reading|learn|learned|learning|try|tried|trying|wear|wore|wearing|use|used|using|do|did|doing|cook|cooked|cooking|cut|cutting|steal|stole|stealing|watch|watched|watching|play|played|playing|dance|danced|dancing to) (?:a |an |the |my |their |some |to )?(.{3,})$/;
@@ -184,6 +184,7 @@
     function resolve(qid, raw, not) {
       const P = pool(qById.get(qid)), no = new Set(not || []), said = new Set([...no].map((i) => byId.get(i)).filter(Boolean).map((e) => e._bare)), inside = (e) => P.ids.has(e.id) && !no.has(e.id) && !said.has(e._bare); // a no covers every entry with that name
       if (!no.size) { const e = exact(raw, inside); if (e) return { status: 'ok', entry: e, via: 'exact' }; }
+      if (!no.size && /[,;\/]/.test(raw)) for (const s of String(raw).split(/[,;\/]/)) { const e = squash(norm(s)).length > 2 && exact(s, inside); if (e) return { status: 'ok', entry: e, via: 'list' }; } // two answers in one go: the first right one counts
       const el = exact(raw, (e) => !P.ids.has(e.id)), g = near(raw, inside);
       if (g && g.sure && !el && !no.size) return { status: 'ok', entry: g.e, via: 'slip' };
       if (g && (!el || g.cost < 0.12)) return { status: 'maybe', entry: g.e };
