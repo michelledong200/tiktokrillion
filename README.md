@@ -21,7 +21,7 @@ A multiplayer trivia game about TikTok, memes and brainrot. Any right answer sco
 
 **Stack:** Node.js, WebSockets, SQLite, vanilla JavaScript, Canvas, Claude API, Docker, Railway. The server has one runtime dependency (`ws`) and there is no front-end framework or build step.
 
-Made by [Michelle Dong](https://github.com/michelledong200), built with Claude.
+Made by [Michelle Dong](https://github.com/michelledong200).
 
 ## Run it
 
