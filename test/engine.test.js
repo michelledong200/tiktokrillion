@@ -25,11 +25,11 @@ test('no year or release date can reject a real TikTok song', () => {
 });
 test('other names, abbreviations, numbers and text-speak count straight away', () => {
   const S = 'Name a viral TikTok song.', L = 'Name a slang term or catchphrase from TikTok.', M = 'Name a meme.';
-  ok(S, 'call me by your name'); ok(S, 'good for you'); ok(S, 'luv nwantiti'); ok(S, 'talkin to the moon'); ok(S, 'WAP'); ok(S, 'kiss me more doja cat'); ok(L, 'six seven', '6-7'); ok(L, 'gyat'); ok(L, 'fr'); ok(M, 'uno reverse'); ok(M, 'ok boomer'); ok('Name an artist who went viral on TikTok.', 'mcr'); ok('Name something people did because of TikTok.', 'whipped coffee', 'Dalgona Coffee');
+  ok(S, 'call me by your name'); ok(S, 'good for you'); ok(S, 'luv nwantiti'); ok(S, 'talkin to the moon'); ok(S, 'WAP'); ok(S, 'kiss me more doja cat'); ok(L, 'six seven', '6-7'); ok(L, 'gyat'); ok(L, 'fr'); ok(M, 'uno reverse'); ok(M, 'ok boomer'); ok('Name an artist who went viral on TikTok.', 'mcr'); ok('Name a TikTok trend.', 'made whipped coffee', 'Dalgona Coffee');
 });
 test('near matches ask, clear nonsense and real answers to other prompts do not pass', () => {
   const S = 'Name a viral TikTok song.'; for (const [a, n] of [['drivers liscence', 'drivers license'], ['blinding lites', 'Blinding Lights'], ['old town rode', 'Old Town Road'], ['astronaut in ocean', 'Astronaut In the Ocean']]) { const r = g.resolve(q(S), a); assert.equal(r.status, 'maybe', a); assert.equal(r.entry.n, n); }
-  assert.equal(g.resolve(q('Name anything brainrot.'), 'tralalero').entry.n, 'Tralalero Tralala');
+  assert.equal(g.resolve(q('Name anything brainrot.'), 'tralalero tralalaa').entry.n, 'Tralalero Tralala');
   for (const x of g.questions) for (const a of ['flibber glorp', 'zzz qqq xxx', 'asdfghjkl', 'the', 'song', '!!!', '']) assert.equal(g.resolve(x.id, a).status, 'unknown', `${x.q} <- ${a}`);
   assert.equal(g.resolve(q('Name an aesthetic.'), 'Blinding Lights').status, 'offtopic');
 });
@@ -64,7 +64,15 @@ test('looking answers up after a game', () => {
   const id = q('Name a viral TikTok song.'); assert.equal(g.browse(id, 's', 'beggin').items[0].name, "Beggin'"); assert.equal(g.browse(id, 's', 'maneskin').items.some((i) => i.name === "Beggin'"), true); assert.equal(g.browse(id, 's', 'flibber glorp').items.length, 0);
   const G = Game.create({ engine: g, store: store(), id: () => 'zz' }); assert.throws(() => G.browse({ player: 'p', i: 0 }), /Finish a game/);
 });
-test('No never offers the same name twice, on any prompt', () => { let n = 0; for (const x of g.questions) for (const e of g.pool(x).list.filter((y) => /^[a-z ]{8,}$/i.test(y.n)).slice(0, 12)) { const h = {}, s = store(), a = Game.tryAnswer(g, s, x.id, h, e.n.slice(0, 4) + e.n.slice(5)); if (a.status !== 'maybe') continue; n++; const b = Game.tryAnswer(g, s, x.id, h, '', 'no'); assert.notEqual(b.real && E.norm(b.real), E.norm(a.real), x.q); } assert.ok(n > 100); });
+test('No sends what was typed to be looked up instead of guessing again', () => { const id = q('Name a viral TikTok song.'), h = {}, s = store(); assert.equal(Game.tryAnswer(g, s, id, h, 'old town rode').status, 'maybe'); assert.deepEqual(Game.tryAnswer(g, s, id, h, '', 'no'), { ok: false, status: 'unknown', text: 'old town rode' }); assert.equal(h.hint, null); });
+test('no far-fetched guesses, no questions about a slip of the finger', () => {
+  for (const [p, s] of [['Name a TikTok dance or challenge.', 'worm'], ['Name something chronically online people say.', 'adulting stuff'], ['Name an aesthetic.', 'soft lighting'], ['Name a viral TikTok sound.', 'its me hi im the problem'], ['Name a viral slang term.', 'burbur']]) { const i = [...g.qById.values()].find((x) => x.q === p).id; assert.notEqual(g.resolve(i, s).status, 'maybe', s); }
+  for (const [p, s, n] of [['Name a viral TikTok song.', 'driver license', 'drivers license'], ['Name a viral TikTok song.', 'watermelon suger', null], ['Name a meme.', 'distracted boyfreind', 'Distracted Boyfriend'], ['Name a viral TikTok sound.', 'gangsta paradise', "Gangsta's Paradise"]]) { const r = g.resolve(q(p), s); if (n) { assert.equal(r.status, 'ok', s); assert.equal(r.entry.n, n); } else assert.equal(r.status, 'maybe', s); }
+});
+test('real answers players were refused on 29 December', () => {
+  const D = [...g.qById.values()].find((x) => x.q === 'Name a TikTok song by Drake, Kanye West, Future or Travis Scott.').id; for (const s of ['otis', 'niggas in paris', 'out west']) assert.equal(g.resolve(D, s).status, 'ok', s); ok('Name a song by Drake, 21 Savage, Travis Scott or SZA.', 'normal girl'); ok('Name a song by a rock or indie band.', 'high school never ends');
+  for (const s of ['miley cyrus', 'polka dots', 'diddy', 'd4vd', 'dwts', 'kylie and timothee', 'will smith slapping chris rock', 'bop house']) ok('Name anything that went viral on TikTok.', s); for (const s of ['cozy', 'trashy', 'girly girl', 'niche']) ok('Name an aesthetic.', s);
+});
 test('the daily set turns over at 9 PM Pacific, the same for everyone', () => {
   const d = (x) => R.dailyDay(Date.parse(x)); assert.equal(d('2026-12-28T20:59:00-08:00'), '2026-12-28'); assert.equal(d('2026-12-28T21:01:00-08:00'), '2026-12-28'); assert.equal(d('2026-12-29T20:59:59-08:00'), '2026-12-28'); assert.equal(d('2026-12-29T21:00:00-08:00'), '2026-12-29'); assert.equal(d('2026-12-30T12:00:00-08:00'), '2026-12-29'); assert.equal(d('2027-07-01T20:59:00-07:00'), '2027-06-30'); assert.equal(d('2027-07-01T21:00:00-07:00'), '2027-07-01');
   assert.equal(R.nextReset(Date.parse('2026-12-28T20:50:00-08:00')), Date.parse('2026-12-29T21:00:00-08:00')); assert.equal(R.nextReset(Date.parse('2026-12-29T21:00:05-08:00')), Date.parse('2026-12-30T21:00:00-08:00')); assert.equal(R.nextReset(Date.parse('2027-03-13T22:00:00-08:00')), Date.parse('2027-03-14T21:00:00-07:00'));
@@ -76,7 +84,7 @@ test('the referee is gone', () => { assert.ok(!fs.existsSync(path.join(__dirname
 test('answers players reported as wrongly refused', () => {
   for (const s of ['fly shit', 'Fly Shit Gucci Mane', '1 2 buckle my shoe', 'one two buckle my shoe', '12 buckle my shoe']) ok('Name a viral TikTok sound.', s); ok('Name a viral TikTok song.', 'fly shit', 'Fly Shit');
   for (const s of ['ishowspeed my moms kinda homeless', 'my moms kinda homeless', 'guy looking back at girl', 'guy pointing at butterfly', 'dog in fire']) ok('Name a reaction image or meme template.', s);
-  for (const s of ['bought a stanley cup', 'made feta pasta', 'got a wolf cut']) assert.notEqual(g.resolve(q('Name something people did because of TikTok.'), s).status, 'unknown', s); ok('Name a TikTok dance or challenge.', 'positions'); assert.equal(g.rarity(q('Name a TikTok dance or challenge.'), g.resolve(q('Name a TikTok dance or challenge.'), 'positions').entry).tier, 1);
+  ok('Name a TikTok dance or challenge.', 'positions'); assert.equal(g.rarity(q('Name a TikTok dance or challenge.'), g.resolve(q('Name a TikTok dance or challenge.'), 'positions').entry).tier, 1);
 });
 test('the day the archive changed keeps its questions, now the first seven, and hidden answers', () => { const a = g.pick('daily-2026-12-28', 7, 'mix'); assert.equal(a.length, 7); assert.deepEqual(a.map((x) => x.id), db.pin.ids.slice(0, 7)); for (const x of a) { const e = g.byId.get(g.tikOf(x.id, 'daily-2026-12-28')); assert.equal(e.id, db.pin.tik[x.id]); assert.equal(g.rarity(x.id, g.resolve(x.id, e.n).entry, null, 'daily-2026-12-28').tier, 5, e.n); } });
 

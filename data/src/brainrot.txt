@@ -115,3 +115,7 @@ Frigo Camelo|2025|40|#char #italian
 La Vaca Saturno Saturnita;vaca saturno;saturno saturnita|2025|54|#char #italian
 Bobrito Bandito|2025|32|#char #italian
 Glorbo Fruttodrillo|2025|28|#char #italian
+Sprunki;sprunki incredibox|2024|56|#char
+Tung Tung Tung Sahur;tung tung;tung sahur|2025|60|#char
+Tralalero Tralala;shark;the shark;shark with shoes;nike shark;the shark with nikes|2025|60|#char
+Ballerina Cappuccina;ballerina;the ballerina|2025|60|#char

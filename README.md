@@ -13,11 +13,11 @@ A multiplayer trivia game about TikTok, memes and brainrot. Any right answer sco
 
 - **Real-time multiplayer.** Private rooms, random matchmaking and a hot-potato mode over WebSockets, with the server deciding every score.
 - **Free-text answer matching.** Handles typos, nicknames, text-speak and "by <artist>", and asks "Did you mean ...?" on a near miss.
-- **AI answer checking.** An answer the archive doesn't know is looked up with Claude and web search. It counts only if it fits the prompt and cites a page the search really returned, then it's saved for every player.
+- **AI answer checking.** An answer the archive doesn't know goes to Claude: first a quick question about what it already knows, then a web search if it isn't sure. Accepted answers are saved for every player, and ones without a source are never worth more than a mid-tier answer.
 - **A 23,000+ entry archive** built by script from open datasets and published lists. Every prompt has at least 400 sourced answers across six rarity tiers.
 - **A daily puzzle** that is the same for everyone, changes at 9 PM Pacific and doesn't repeat a prompt within three days.
 - **Pixel art drawn in code** on a canvas: no image files in the game itself.
-- **43 automated tests** covering matching, scoring, daily sets and live rooms.
+- **47 automated tests** covering matching, scoring, daily sets and live rooms.
 
 **Stack:** Node.js, WebSockets, SQLite, vanilla JavaScript, Canvas, Claude API, Docker, Railway. The server has one runtime dependency (`ws`) and there is no front-end framework or build step.
 
@@ -47,7 +47,8 @@ It is one Node process with a SQLite file, so use a host that keeps a server run
 | `DAILY_TZ`, `DAILY_HOUR` | When a new daily set opens: default 21 (9 PM) in `America/Los_Angeles` |
 | `STATS_KEY` | Password for the private numbers page at `/stats`. Without it the page does not exist |
 | `ANTHROPIC_API_KEY` | Turns on the web check for answers the archive does not know. Without it those answers get "Try again." |
-| `VERIFY_DAILY`, `VERIFY_PLAYER` | Most look-ups a day in total (1500) and per player (40) |
+| `VERIFY_DAILY`, `VERIFY_PLAYER` | Web searches per day for everyone (1000) and per player (40) |
+| `QUICK_DAILY`, `QUICK_PLAYER` | Quick checks without a web search per day for everyone (6000) and per player (200) |
 | `VERIFY_MODEL`, `VERIFY_MS` | Model (default `claude-haiku-5-5`) and how long a player waits (12000 ms) |
 
 Set a spending limit on the API key. Each new answer costs one model call with up to two web searches, and a known answer never costs anything again. Everything players tried that the archive did not know is logged with the verdict: `node scripts/review.js` lists it, most tried first.

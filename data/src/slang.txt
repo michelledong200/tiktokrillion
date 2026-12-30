@@ -334,3 +334,25 @@ Nah, I'd Win|2024|30
 Hop Off|2024|20
 Motion;having motion|2023|24
 Side Quest;side quests|2022|28
+Hella|2016|30
+Millennial Pause;milineal pause;the millennial pause|2021|46
+Niche|2023|30
+Hyped|2017|20
+Skeet|2019|14
+Lemme Know;lmk|2019|20
+Same;same here|2017|26
+Source?;source;source trust me bro;trust me bro|2020|34
+Trigger Warning;tw|2016|34
+Media Literacy;no media literacy|2023|30
+I'm Literally Shaking;literally shaking;im shaking|2018|24
+Istg;i swear to god|2018|30
+Serotonin|2021|20
+Adulting|2016|28
+Actually;um actually;erm actually|2021|30
+I Did a Thing|2018|18
+Nobody;no one;nobody:|2018|36
+So Real|2022|36
+Mood;big mood|2017|50
+Clock It;clocked|2024|40
+Ate;she ate;ate that|2020|50
+Cancelled;youre cancelled;cancel|2018|40

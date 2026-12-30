@@ -32,10 +32,10 @@
       // returns null when accepted, or {status, real} for the holder to try again
       answer(pid, text, act) {
         const p = P[turn], qid = qs[qi % qs.length].id; if (!open || !p || p.id !== pid) return { status: 'late' }; const a = attempt(qid, h, String(text || '').slice(0, 80), act), bad = take(p, a);
-        const job = bad && verify && (bad.status === 'unknown' || bad.status === 'offtopic') && (h.checks || 0) < 2 ? verify(qid, a.text || '', pid) : null; if (!job) return bad;
+        const job = bad && verify && (bad.status === 'unknown' || bad.status === 'offtopic') && (h.checks || 0) < 3 ? verify(qid, a.text || '', pid) : null; if (!job) return bad;
         // the battery stops draining while the answer is looked up
         const H = h, no = turnNo, left = Math.max(1500 * scale, end - Date.now()), i = qi; H.checks = (H.checks || 0) + 1; clearTimeout(timer); open = false; view({ ev: 'check', text: a.text });
-        job.then((r) => { if (dead || i !== qi) return; open = true; end = Date.now() + left; later(left, die); if (no !== turnNo || h !== H) return view({ ev: 'sync' }); const v = r ? take(p, r) : bad; if (v) { view({ ev: 'sync' }); deny(pid, { ...v, text: a.text }); } });
+        job.then((r) => { if (dead || i !== qi) return; open = true; end = Date.now() + left; later(left, die); if (no !== turnNo || h !== H) return view({ ev: 'sync' }); const v = r ? take(p, r) : r === undefined ? { ...bad, status: 'unsure' } : bad; if (v) { view({ ev: 'sync' }); deny(pid, { ...v, text: a.text }); } });
         return { status: 'late' };
       },
       salt: () => seed + qi,

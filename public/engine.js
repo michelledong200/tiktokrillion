@@ -68,7 +68,10 @@
     }
     return p[lb];
   }
-  const allow = (len) => (len < 3 ? 0 : len < 7 ? 1 : len < 11 ? 2 : len < 15 ? 3 : 4); // the player confirms every near match
+  const allow = (len) => (len < 5 ? 0 : len < 8 ? 1 : len < 12 ? 2 : 3); // only real typos: a wrong "Did you mean" is worse than looking the answer up
+
+  // one letter missing, doubled or swapped in a long name is a slip of the finger, not a question worth asking
+  const slip = (a, b) => { if (Math.min(a.length, b.length) < 7 || /\d/.test(a + b)) return false; if (a.length !== b.length) return true; let i = 0; while (a[i] === b[i]) i++; return a[i] === b[i + 1] && a[i + 1] === b[i]; };
 
   function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return h >>> 0; }
   function rng(seed) { let a = hash(String(seed)); return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -104,8 +107,8 @@
         if (loose) { if (!e.w.length && e.k === 'creator') return false; if (e.w.length ? !e.w.some((x) => x[1] >= a - 1 && x[0] <= b + 1) : e.u) return false; }
         else if (!e.w.some((x) => x[0] >= a && x[1] <= b)) return false;
       }
-      if (w.r0 || w.r1) { const a = w.r0 || 0, b = w.r1 || 9999; if (!(e.v || []).some((v) => (v[1] ? (v[2] ? loose && v[1] >= a - 1 && v[1] <= b + 1 : v[1] >= a && v[1] <= b) : loose))) return false; }
-      if (w.by) { const l = (w.gen && !loose ? (e.v || []).slice(0, 1) : e.v || []).filter((v) => w.by.includes(norm(v[0]))); if (!l.length) return false; }
+      if (w.r0 || w.r1) { const a = w.r0 || 0, b = w.r1 || 9999; if (!(e.v || []).some((v) => (v[1] ? (loose ? v[1] >= a - 1 && v[1] <= b + 3 : !v[2] && v[1] >= a && v[1] <= b) : loose))) return false; }
+      if (w.by) { const l = (w.gen && !loose ? (e.v || []).slice(0, 1) : e.v || []).filter((v) => { const n = norm(v[0]); return w.by.includes(n) || (loose && !w.gen && w.by.some((x) => (' ' + n + ' ').includes(' ' + x + ' '))); }); if (!l.length) return false; }
       if (w.ls) { const F = (n) => w.ls.includes(n[0]) || (n.startsWith('the ') && w.ls.includes(n[4])); if (!F(e._name) && !(loose && (e.a || []).some((x) => F(norm(x) || '#')))) return false; }
       if (w.n0 || w.n1) { const N = (n) => words(n) >= (w.n0 || 0) && words(n) <= (w.n1 || 99); if (!N(e._bare) && !(loose && N(e._name))) return false; }
       if (w.len && squash(e._bare).length > w.len) return false;
@@ -147,21 +150,21 @@
     // near: the single best guess, always confirmed by the player before it counts
     function near(raw, ok) {
       const n = norm(raw), st = strip(n), all = n.split(' '); if (squash(n).length < 3 || all.every((w) => GENERIC.has(w))) return null;
-      const by = n.match(/^(.+) by (.+)$/), tail = TAIL.has(all[all.length - 1]), forms = [...new Set([squash(st), ...(tail && st !== n ? [] : [squash(n)]), squash(soft(st)), ...(by ? [squash(by[1])] : []), ...(DID.test(n) ? [squash(n.match(DID)[1])] : [])])]; let hit = null; const offer = (e, cost) => { if (!hit || cost < hit.cost - 1e-9 || (Math.abs(cost - hit.cost) < 1e-9 && e.p > hit.e.p)) hit = { e, cost }; };
+      const by = n.match(/^(.+) by (.+)$/), tail = TAIL.has(all[all.length - 1]), forms = [...new Set([squash(st), ...(tail && st !== n ? [] : [squash(n)]), squash(soft(st)), ...(by ? [squash(by[1])] : []), ...(DID.test(n) ? [squash(n.match(DID)[1])] : [])])]; let hit = null; const offer = (e, cost, sure) => { if (!hit || cost < hit.cost - 1e-9 || (Math.abs(cost - hit.cost) < 1e-9 && e.p > hit.e.p)) hit = { e, cost, sure: !!sure }; };
       const fp = forms.map(phon), fg = forms.map(grams);
       for (const x of flat) {
         const { key, e } = x; if (key.length < 3 || !ok(e)) continue;
         for (let f = 0; f < forms.length; f++) { const F = forms[f], long = Math.max(F.length, key.length), max = Math.min(allow(F.length), allow(key.length));
-          if (Math.abs(F.length - key.length) <= max) { const d = dist(F, key, max); if (d <= max) { if (F[0] === key[0] || (d === 1 && long > 5)) offer(e, d / long + (F[0] === key[0] ? 0 : 0.08)); } }
-          if (F.length >= 6 && key.length >= 6 && Math.abs(F.length - key.length) <= 5) { if (x.ph === undefined) x.ph = phon(key); if (x.ph.length >= 4 && Math.abs(F.length - key.length) <= 3 && x.ph === fp[f] && dist(F, key, Math.floor(long * 0.35)) <= long * 0.35) offer(e, 0.24); else if (F.length >= 8) { if (!x.g) x.g = grams(key); const z = dice(fg[f], x.g); if (z >= 0.7) offer(e, 0.62 - z * 0.45); } } }
+          if (Math.abs(F.length - key.length) <= max) { const d = dist(F, key, max); if (d <= max && (F[0] === key[0] || (d === 1 && long > 5))) offer(e, d / long + (F[0] === key[0] ? 0 : 0.08), f === 0 && d === 1 && F[0] === key[0] && slip(F, key)); }
+          if (F.length >= 6 && key.length >= 6 && Math.abs(F.length - key.length) <= 5) { if (x.ph === undefined) x.ph = phon(key); if (x.ph.length >= 4 && Math.abs(F.length - key.length) <= 3 && x.ph === fp[f] && dist(F, key, Math.floor(long * 0.3)) <= long * 0.3) offer(e, 0.24); else if (F.length >= 8) { if (!x.g) x.g = grams(key); const z = dice(fg[f], x.g); if (z >= 0.76) offer(e, 0.62 - z * 0.45); } } }
       }
       const sq = squash(st);
-      if (sq.length >= 4 && !GENERIC.has(st)) for (const e of entries) { if (!ok(e)) continue; for (const s of [e.n, ...(e.a || [])]) { const m = norm(s); if (m.length > st.length && (' ' + m + ' ').includes(' ' + st + ' ')) offer(e, (sq.length >= 6 ? 0.28 : 0.42) - 0.2 * (st.length / m.length) - e.p / 2000); } }
+      if (sq.length >= 4 && !GENERIC.has(st)) for (const e of entries) { if (!ok(e)) continue; for (const s of [e.n, ...(e.a || [])]) { const m = norm(s); if (m.length > st.length && st.length >= m.length * 0.6 && (' ' + m + ' ').includes(' ' + st + ' ')) offer(e, (sq.length >= 6 ? 0.28 : 0.42) - 0.2 * (st.length / m.length) - e.p / 2000); } }
       if (/^[a-z0-9]{3,8}$/.test(n)) for (const e of entries) if (ok(e)) { const w = e._bare.split(' '); if (w.length >= 3 && w.map((x) => x[0]).join('') === n) offer(e, 0.3 - e.p / 2000); } // "wibf"
-      if (!hit && all.length > 1) for (let i = 0; i < all.length; i++) for (let j = all.length; j > i; j--) { const part = squash(all.slice(i, j).join(' ')); if (j - i === all.length || part.length < 5 || part.length < squash(n).length * 0.6 || GENERIC.has(part)) continue; const e = (index.get(part) || []).find(ok); if (e) offer(e, 0.6 - part.length / 100); } // extra words around a real name
+      if (!hit && all.length > 1) for (let i = 0; i < all.length; i++) for (let j = all.length; j > i; j--) { const part = squash(all.slice(i, j).join(' ')); if (j - i === all.length || part.length < 5 || part.length < squash(n).length * 0.7 || GENERIC.has(part)) continue; const e = (index.get(part) || []).find(ok); if (e) offer(e, 0.6 - part.length / 100); } // extra words around a real name
       if (!hit) { // a description: most of its telling words are in one name
         const T = [...new Set(all)].filter((w) => w.length > 1 && !GENERIC.has(w)); if (T.length >= 2) { const Qw = T.reduce((a, w) => a + idf(w), 0), sum = new Map(); for (const w of T) for (const i of (toks.get(w) || []).slice(0, 1500)) sum.set(i, (sum.get(i) || 0) + idf(w)); const cnt = (i) => T.filter((w) => names[i].t.includes(w)).length;
-          for (const [i, m] of sum) { const N = names[i]; if (!ok(N.e)) continue; const F = (2 * m) / (Qw + N.w()); if (F >= 0.6 && cnt(i) >= 2) offer(N.e, 0.6 - 0.3 * F); } } }
+          for (const [i, m] of sum) { const N = names[i]; if (!ok(N.e)) continue; const F = (2 * m) / (Qw + N.w()); if (F >= 0.75 && cnt(i) >= 2) offer(N.e, 0.6 - 0.3 * F); } } }
       return hit;
     }
     const toks = new Map(), names = [], idf = (w) => Math.log(1 + names.length / (1 + (toks.get(w) || []).length));
@@ -182,7 +185,8 @@
       const P = pool(qById.get(qid)), no = new Set(not || []), said = new Set([...no].map((i) => byId.get(i)).filter(Boolean).map((e) => e._bare)), inside = (e) => P.ids.has(e.id) && !no.has(e.id) && !said.has(e._bare); // a no covers every entry with that name
       if (!no.size) { const e = exact(raw, inside); if (e) return { status: 'ok', entry: e, via: 'exact' }; }
       const el = exact(raw, (e) => !P.ids.has(e.id)), g = near(raw, inside);
-      if (g && (!el || g.cost < 0.2)) return { status: 'maybe', entry: g.e };
+      if (g && g.sure && !el && !no.size) return { status: 'ok', entry: g.e, via: 'slip' };
+      if (g && (!el || g.cost < 0.12)) return { status: 'maybe', entry: g.e };
       if (el) return { status: 'offtopic', entry: el };
       return { status: 'unknown' };
     }

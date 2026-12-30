@@ -120,3 +120,22 @@ Jellyfish|2024|10
 Grandpacore;eclectic grandpa|2024|26
 Bimbocore|2022|26
 Sad Girl;Tumblr Sad Girl|2014|30
+Granola Girl;granola;granola aesthetic|2022|52
+Girly Girl;girly;girlie|2023|40
+Stockholm Style;stockholm;stockholm girl|2023|38
+Cozy;cozy aesthetic;cosy;cozy core;cozycore|2021|38
+Trashy Y2K;trashy;trashy aesthetic;mcbling trashy|2021|24
+Autumn;fall;fall aesthetic;autumn aesthetic;fall vibes|2020|44
+Cowgirl;cowgirl aesthetic;western;cowboy|2023|44
+Witchy;witch;witch aesthetic;dark witch|2020|40
+Beachy;beach;beach girl;beach aesthetic|2020|36
+Minimalist;minimalism;minimal|2019|50
+Pink Pilates Princess;pilates princess;pink pilates|2023|60
+Scandi;scandi girl;scandinavian|2023|46
+Goth Rock;gothic rock|2020|10
+Lana Del Rey;lana del rey aesthetic;lana del ray;lana core|2021|40
+Niche;niche aesthetic|2021|18
+Blue Collar;blue collar aesthetic|2024|16
+Soft Girl;soft|2019|50
+Clean Girl;clean|2022|60
+Pinterest Girl;pinterest|2021|40

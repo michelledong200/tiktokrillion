@@ -297,3 +297,28 @@ Bacon Pancakes|2020|14
 Red Light Therapy|2023|22
 McDonald's Adult Happy Meal;adult happy meal|2022|18
 Zoom Challenge|2020|8
+Hear Me Out Cake;hear me out;hear me out trend|2024|52
+Bop House;the bop house|2024|50
+Fuggler;fugglers;fuglers;fuggler dolls|2025|30
+Polka Dots;polka dot;polka dot trend|2025|34
+StudyTok;study tok|2020|40
+Get to Know Me;get to know me trend|2024|40
+Air Fryer Recipes;air fryer;airfryer;air fryer recipe|2021|48
+K-pop Demon Hunters;kpop demon hunters;kpdh;huntrix;saja boys|2025|82
+The Summer I Turned Pretty;tsitp;team conrad;team jeremiah;the summer i turned pretty edits|2023|60
+Heated Rivalry|2025|40
+Love Island USA;love island;love islandusa|2024|66
+Stranger Things;stranger things edits;stranger things 5|2022|62
+Olympics;the olympics;olympic village tiktoks;paris olympics|2024|58
+Super Bowl;superbowl;super bowl halftime show;halftime show|2023|56
+World Cup;the world cup;fifa world cup|2022|52
+Sora;sora 2;sora ai;ai videos|2025|50
+ChatGPT;chat gpt|2023|60
+Gen Z Boss and a Mini;gen z boss in a mini;itty bitty titties and a bob|2024|56
+Pyjama Party Cake;whipped cream to the face;whipped cream slap;whip cream slap|2020|18
+Dancing;dances;tiktok dances;dance|2019|70
+Couples Pranks;prank;couple pranks|2020|40
+Dog Videos;dogs;dog tiktoks;puppies|2019|52
+Cat Videos;cats;cat tiktoks;kittens|2019|54
+He's a 10 But;he is a 10 but;shes a 10 but;she is a 10 but;hes a ten but|2022|40
+Name a Woman|2024|34

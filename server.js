@@ -50,6 +50,8 @@ if (sql.prepare('PRAGMA user_version').get().user_version < 4) {
   for (const tb of ['daily', 'archive']) for (const d of sql.prepare(`SELECT day, p, rows FROM ${tb}`).all()) { const l = JSON.parse(d.rows).slice(0, N), t = sum(l); sql.prepare(`UPDATE ${tb} SET rows=?, score=? WHERE day=? AND p=?`).run(JSON.stringify(l), t, d.day, d.p); sql.prepare('UPDATE players SET best=MAX(best,?) WHERE id=?').run(t, d.p); }
   sql.exec('PRAGMA user_version=4; COMMIT');
 }
+// the first checks were too strict, so nothing they refused is held against an answer any more
+if (sql.prepare('PRAGMA user_version').get().user_version < 5) sql.exec("DELETE FROM checked WHERE ok=0; UPDATE review SET status='open' WHERE status='rejected'; PRAGMA user_version=5");
 const P = {}; const run = (s, ...a) => (P[s] = P[s] || sql.prepare(s)).run(...a), one = (s, ...a) => (P[s] = P[s] || sql.prepare(s)).get(...a), all = (s, ...a) => (P[s] = P[s] || sql.prepare(s)).all(...a);
 if ((one("SELECT v FROM meta WHERE k='stamp'") || {}).v !== engine.stamp) { sql.exec('DELETE FROM drafts'); run("INSERT OR REPLACE INTO meta VALUES('stamp',?)", engine.stamp); } // new question set: half-finished climbs would point at the wrong prompts
 const iso = () => new Date().toISOString();
@@ -97,12 +99,13 @@ function dailyBoard(day, player) {
 
 // ---------- answers the archive does not know ----------
 // With ANTHROPIC_API_KEY set, they are looked up on the web by Claude. Every verdict is kept for good, and an accepted answer joins the archive for everyone.
-const LIMITS = { day: +(process.env.VERIFY_DAILY || 1500), player: +(process.env.VERIFY_PLAYER || 40) }, spent = { day: '', all: 0, by: new Map() };
-const allow = (who) => { const t = new Date().toISOString().slice(0, 10); if (spent.day !== t) { spent.day = t; spent.all = +((one('SELECT v FROM meta WHERE k=?', 'looked-' + t) || {}).v || 0); spent.by.clear(); } const n = spent.by.get(who) || 0; if (spent.all >= LIMITS.day || n >= LIMITS.player) return false; spent.all++; spent.by.set(who, n + 1); run('INSERT OR REPLACE INTO meta VALUES(?,?)', 'looked-' + t, String(spent.all)); return true; };
-const verify = claude.ready ? Verify.create({ engine, ask: claude.ask, allow, ms: +(process.env.VERIFY_MS || 12000), saved: all('SELECT q, text, v, at FROM checked ORDER BY at').map((r) => ({ q: r.q, text: r.text, v: JSON.parse(r.v), at: r.at })),
+// Two steps: a quick question to Claude settles most answers for a fraction of the price, and only the rest need a web search.
+const limiter = (key, day, player) => { const spent = { day: '', all: 0, by: new Map() }; return (who) => { const t = new Date().toISOString().slice(0, 10); if (spent.day !== t) { spent.day = t; spent.all = +((one('SELECT v FROM meta WHERE k=?', key + t) || {}).v || 0); spent.by.clear(); } const n = spent.by.get(who) || 0; if (spent.all >= day || n >= player) return false; spent.all++; spent.by.set(who, n + 1); run('INSERT OR REPLACE INTO meta VALUES(?,?)', key + t, String(spent.all)); return true; }; };
+const allow = limiter('looked-', +(process.env.VERIFY_DAILY || 1000), +(process.env.VERIFY_PLAYER || 40)), allowQuick = limiter('quick-', +(process.env.QUICK_DAILY || 6000), +(process.env.QUICK_PLAYER || 200));
+const verify = claude.ready ? Verify.create({ engine, ask: claude.ask, quick: claude.quick, allow, allowQuick, ms: +(process.env.VERIFY_MS || 15000), saved: all('SELECT q, text, v, at FROM checked ORDER BY at').map((r) => ({ q: r.q, text: r.text, v: JSON.parse(r.v), at: r.at })),
   keep: (r) => { const k = Engine.norm(r.text).slice(0, 80); run('INSERT OR REPLACE INTO checked VALUES(?,?,?,?,?,?)', r.q, k, r.text, r.v.ok ? 1 : 0, JSON.stringify(r.v), r.at); run('INSERT INTO review(q,k,text,status,at) VALUES(?,?,?,?,?) ON CONFLICT(q,k) DO UPDATE SET status=excluded.status', r.q, k, r.text, r.v.ok ? 'accepted' : 'rejected', iso()); } }) : null;
 if (!verify) for (const r of all('SELECT q, text, v FROM checked WHERE ok=1 ORDER BY at')) engine.learn({ qid: r.q, text: r.text, v: JSON.parse(r.v) }); // earlier finds stay valid without a key
-const lookup = (qid, text, who, salt) => (verify && text && verify.worth(qid, text) ? verify.check(qid, text, who).then((e) => { if (e) return Game.award(engine, store, qid, e, salt); store.miss({ qid, text, status: 'unknown' }); return null; }) : null);
+const lookup = (qid, text, who, salt) => (verify && text && verify.worth(qid, text) ? verify.check(qid, text, who).then((e) => { if (e) return Game.award(engine, store, qid, e, salt); store.miss({ qid, text, status: 'unknown' }); return e; }) /* null = refused, undefined = could not tell */ : null);
 
 const solo = Game.create({ engine, store, id, verify });
 
@@ -254,7 +257,7 @@ function roomAnswer(pid, r, text, act) {
   text = String(text || '').trim().slice(0, 80); if (!text && !act) return; const q = r.qs[r.i], v = Game.tryAnswer(engine, store, q.id, x.h, text, act); if (text) x.tried = text;
   if (!v.ok && (v.status === 'unknown' || v.status === 'offtopic') && (x.h.checks || 0) < Game.CHECKS) {
     const i = r.i, job = lookup(q.id, v.text, pid, r.seed); if (job) { x.h.checks = (x.h.checks || 0) + 1; x.wait++; tell(pid, { t: 'judge', state: 'checking', text: v.text });
-      return job.then((a) => { if (r.i !== i || r.phase !== 'question') return; x.wait--; if (x.ans || !r.players.has(pid)) return; if (a && !(x.used || []).includes(a.id)) { x.ans = { ...a, at: Date.now() }; tell(pid, { t: 'judge', state: 'locked', name: a.name }); state(r); } else tell(pid, { t: 'judge', state: 'no', text: v.text, status: a ? 'used' : v.status, real: a ? a.name : v.real }); if (Date.now() > r.end) { if (![...r.players.values()].some((y) => y.wait && !y.ans)) closeQ(r); } else early(r); }); } }
+      return job.then((a) => { if (r.i !== i || r.phase !== 'question') return; x.wait--; if (x.ans || !r.players.has(pid)) return; if (a && !(x.used || []).includes(a.id)) { x.ans = { ...a, at: Date.now() }; tell(pid, { t: 'judge', state: 'locked', name: a.name }); state(r); } else tell(pid, { t: 'judge', state: 'no', text: v.text, status: a ? 'used' : a === undefined ? 'unsure' : v.status, real: a ? a.name : v.real }); if (Date.now() > r.end) { if (![...r.players.values()].some((y) => y.wait && !y.ans)) closeQ(r); } else early(r); }); } }
   if (!v.ok) { if (v.status !== 'maybe') store.miss({ player: pid, qid: q.id, text: v.text || text, status: v.status }); return tell(pid, { t: 'judge', state: 'no', text: v.text || text, status: v.status, real: v.real }); }
   x.ans = { ...v, at: Date.now() }; tell(pid, { t: 'judge', state: 'locked', name: v.name }); state(r); if (Date.now() > r.end) closeQ(r); else early(r);
 }
@@ -286,3 +289,4 @@ setInterval(() => { for (const w of wss.clients) { if (!w.alive) { w.terminate()
 // what players typed that did not count, for the owner's deploy log: no names, no ids
 function logMisses() { const by = new Map(); for (const r of all('SELECT q, text, status, n FROM review ORDER BY n DESC, at DESC LIMIT 600')) { const k = (engine.qById.get(r.q) || { q: r.q }).q; by.set(k, [...(by.get(k) || []), `${r.text.slice(0, 60)}${r.n > 1 ? ' x' + r.n : ''}${r.status === 'accepted' ? ' (+)' : r.status === 'rejected' ? ' (-)' : ''}`]); } for (const [q, l] of by) console.log('MISSED | ' + q + ' | ' + l.join(' ; ')); const c = all('SELECT ok, COUNT(*) n FROM checked GROUP BY ok'); console.log('LOOKUPS | ' + c.map((x) => (x.ok ? 'accepted ' : 'refused ') + x.n).join(', ')); }
 server.listen(PORT, () => console.log(`Tiktokrillion on http://localhost:${PORT}  (${engine.entries.length} answers, ${engine.questions.length} questions, web checks ${verify ? 'on' : 'off: set ANTHROPIC_API_KEY'})`) || logMisses());
+if (verify) { let was = ''; setInterval(() => { const x = verify.tally, t = `CHECKS | ${x.quick} settled from memory, ${x.web} by web search, ${x.unsure} not settled${verify.error ? ' | last error: ' + String(verify.error.message || verify.error).slice(0, 120) : ''}`; if (t !== was) console.log((was = t)); }, 60e3).unref(); }

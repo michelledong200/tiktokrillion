@@ -8,7 +8,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Rules) {
   'use strict';
   const { EPOCH, ROUNDS } = Rules;
-  const PACK_ROUNDS = ROUNDS, SECS = 25, GRACE = 1500, CHECKS = 3; // CHECKS: web look-ups one player can start in one round
+  const PACK_ROUNDS = ROUNDS, SECS = 25, GRACE = 1500, CHECKS = 6; // CHECKS: web look-ups one player can start in one round
   const dayNo = (d) => Math.round((Date.parse(d) - Date.parse(EPOCH)) / 864e5) + 1;
 
   // text is what the player typed; not = suggestions they already turned down
@@ -17,16 +17,15 @@
     if (r.status === 'ok') return award(engine, store, qid, r.entry, salt);
     return { ok: false, status: r.status, id: r.entry ? r.entry.id : null, real: r.entry ? r.entry.n : null };
   }
-  // One player's open question, shared by every mode. h = {hint: {id, text, real}, no: [], used: ids this player already gave in this game, salt: the game's seed}
+  // One player's open question, shared by every mode. h = {hint: {id, text, real}, used: ids this player already gave in this game, salt: the game's seed}
   // act: undefined = a new answer, 'yes' / 'no' = the reply to "Did you mean ...?"
   function tryAnswer(engine, store, qid, h, text, act) {
     const v = attempt(engine, store, qid, h, text, act); return v.ok && h.used && h.used.includes(v.id) ? { ok: false, status: 'used', real: v.name, text } : v;
   }
   function attempt(engine, store, qid, h, text, act) {
     if (act === 'yes' && h.hint) { const e = engine.byId.get(h.hint.id); h.hint = null; return award(engine, store, qid, e, h.salt); }
-    if (act === 'no') { if (!h.hint) return { ok: false, status: 'unknown' }; h.no = [...(h.no || []), h.hint.id]; text = h.hint.text; h.hint = null; if (h.no.length >= 2) return { ok: false, status: 'unknown', text }; }
-    else h.no = [];
-    h.hint = null; const v = judge(engine, store, qid, text, h.no, h.salt); if (v.status === 'maybe') h.hint = { id: v.id, text, real: v.real };
+    if (act === 'no') { if (!h.hint) return { ok: false, status: 'unknown' }; text = h.hint.text; h.hint = null; return { ok: false, status: 'unknown', text }; } // they know what they meant, so look that up instead of guessing again
+    h.hint = null; const v = judge(engine, store, qid, text, null, h.salt); if (v.status === 'maybe') h.hint = { id: v.id, text, real: v.real };
     return { ...v, text };
   }
   function award(engine, store, qid, e, salt) {
@@ -95,7 +94,7 @@
         const e = await (W.job = W.job || verify.check(q.id, W.text, player)); if (W.done) return W.done; if (s.cur !== c || c.wait !== W) return { final: false, status: 'late', left: s.cur ? Math.max(0, s.cur.end - now()) : 0 };
         c.wait = null; c.end += now() - W.at; const r = e ? award(engine, store, q.id, e, c.salt) : null;
         if (r && !c.used.includes(r.id)) return (W.done = close(s, r)); if (!r) store.miss({ player, qid: q.id, text: W.text, status: 'unknown' }); save(s);
-        return (W.done = { final: false, status: r ? 'used' : W.r.status, real: r ? r.name : W.r.real, left: Math.max(0, c.end - now()) });
+        return (W.done = { final: false, status: r ? 'used' : e === undefined ? 'unsure' : W.r.status, real: r ? r.name : W.r.real, left: Math.max(0, c.end - now()) });
       },
       skip({ gid, player }) { const s = S(gid, player); if (!s.cur) throw new Error('No question is open.'); return close(s, lapse(s)); },
     };
